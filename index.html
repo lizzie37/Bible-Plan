@@ -8,51 +8,67 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bible Plan" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="theme-color" content="#FAF7F2" id="metaThemeColor" />
   <style>
-    :root{--bg:#FAF7F2;--surface:#FFF;--soft:#F4EFE6;--border:#E8DFD1;--text:#292524;--muted:#78716C;--primary:#B45309;--pLight:#FEF3C7;--pDark:#92400E;--green:#15803D;--gBright:#16A34A;--gBg:#DCFCE7;--gBorder:#86EFAC;--blue:#2563EB;--bBg:#EFF6FF;--danger:#DC2626;--shadow:0 4px 20px rgba(41,37,36,.06);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+    :root{--bg:#FAF7F2;--surface:#FFF;--soft:#F4EFE6;--border:#E8DFD1;--text:#292524;--muted:#78716C;--primary:#B45309;--pLight:#FEF3C7;--pDark:#92400E;--pGrad:linear-gradient(135deg,#D97706,#B45309);--heroBg:linear-gradient(160deg,#FFF 0%,#FFFDF9 100%);--green:#15803D;--gBright:#16A34A;--gBg:#DCFCE7;--gBorder:#86EFAC;--blue:#2563EB;--bBg:#EFF6FF;--danger:#DC2626;--shadow:0 4px 20px rgba(41,37,36,.06);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+    [data-theme="sage"]{--bg:#F3F7F4;--soft:#E7EFE9;--border:#D4E2D7;--primary:#15803D;--pLight:#DCFCE7;--pDark:#14532D;--pGrad:linear-gradient(135deg,#22C55E,#15803D);--heroBg:linear-gradient(160deg,#FFF 0%,#F5FBF6 100%)}
+    [data-theme="ocean"]{--bg:#F2F7FB;--soft:#E6EFF7;--border:#D0E0EE;--primary:#0369A1;--pLight:#E0F2FE;--pDark:#0C4A6E;--pGrad:linear-gradient(135deg,#0EA5E9,#0369A1);--heroBg:linear-gradient(160deg,#FFF 0%,#F4FAFF 100%)}
+    [data-theme="plum"]{--bg:#F8F5FA;--soft:#EFE9F5;--border:#E1D4EC;--primary:#7E22CE;--pLight:#F3E8FF;--pDark:#581C87;--pGrad:linear-gradient(135deg,#A855F7,#7E22CE);--heroBg:linear-gradient(160deg,#FFF 0%,#FAF5FF 100%)}
+    [data-theme="rose"]{--bg:#FDF5F5;--soft:#F8E8EA;--border:#EED4D8;--primary:#BE123C;--pLight:#FFE4E6;--pDark:#881337;--pGrad:linear-gradient(135deg,#F43F5E,#BE123C);--heroBg:linear-gradient(160deg,#FFF 0%,#FFF5F6 100%)}
+    [data-theme="dark"]{--bg:#141417;--surface:#1E1E24;--soft:#2A2A32;--border:#34343E;--text:#F4F4F5;--muted:#A1A1AA;--primary:#F59E0B;--pLight:#3A2C11;--pDark:#FCD34D;--pGrad:linear-gradient(135deg,#F59E0B,#D97706);--heroBg:linear-gradient(160deg,#1E1E24 0%,#23211B 100%);--gBg:#143320;--gBorder:#166534;--bBg:#172554;--shadow:0 4px 20px rgba(0,0,0,.35)}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;min-height:100vh;overscroll-behavior-y:contain}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;min-height:100vh;overscroll-behavior-y:contain;transition:background .25s,color .25s}
     .serif{font-family:Georgia,"Times New Roman",serif}
-    .app-header{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:calc(10px + var(--st)) 16px 10px}
-    .header-inner{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .app-header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--border);padding:calc(10px + var(--st)) 16px 10px}
+    .header-inner{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
     .brand{display:flex;align-items:center;gap:10px;min-width:0}
-    .brand-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#D97706,#92400E);color:#FFF;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 2px 8px rgba(180,83,9,.25)}
-    .brand-title{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .brand-icon{width:35px;height:35px;border-radius:10px;background:var(--pGrad);color:#FFF;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .brand-title{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
     .lang-toggle{display:inline-flex;background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:2px}
-    .lang-btn{border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer}
-    .lang-btn.active{background:var(--surface);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-    .icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
-    .main-container{max-width:680px;margin:0 auto;padding:16px 16px calc(92px + var(--sb))}
+    .lang-btn{border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;cursor:pointer}
+    .lang-btn.active{background:var(--surface);color:var(--primary)}
+    .icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);width:33px;height:33px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+    .main-container{max-width:680px;margin:0 auto;padding:14px 16px calc(92px + var(--sb))}
     .tab-view{display:none;animation:fadeIn .22s ease}.tab-view.active{display:block}
     @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
-    .progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px}
-    .progress-count{font-weight:800;font-size:16px}
-    .progress-pct{font-size:13px;font-weight:700;color:var(--green);background:var(--gBg);padding:3px 9px;border-radius:999px}
-    .progress-track{width:100%;height:12px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+    .pet-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow);cursor:pointer}
+    .pet-avatar{width:58px;height:58px;flex-shrink:0;display:flex;align-items:center;justify-content:center;animation:petBob 2.6s ease-in-out infinite}
+    .pet-avatar.jump{animation:petJump .55s ease}
+    @keyframes petBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @keyframes petJump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-12px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
+    .pet-bubble{flex:1;min-width:0}
+    .pet-name{font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+    .pet-msg{font-size:13.5px;color:var(--text);font-weight:600;line-height:1.35}
+    .progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px}
+    .progress-count{font-weight:800;font-size:15px}
+    .progress-pct{font-size:12px;font-weight:700;color:var(--green);background:var(--gBg);padding:3px 9px;border-radius:999px}
+    .progress-track{width:100%;height:11px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
     .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#16A34A,#22C55E);border-radius:999px;transition:width .5s ease}
-    .progress-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
-    .streak-pill{display:inline-flex;align-items:center;gap:4px;background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA;padding:3px 10px;border-radius:999px;font-weight:700;font-size:12px}
-    .banner{border-radius:14px;padding:13px 14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+    .progress-meta{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:12.5px;color:var(--muted)}
+    .streak-pill{display:inline-flex;align-items:center;gap:4px;background:var(--pLight);color:var(--pDark);padding:3px 10px;border-radius:999px;font-weight:700;font-size:12px}
+    .banner{border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
     .banner-warm{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E}
     .banner-nag{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
     .banner-btn{border:none;background:var(--primary);color:#FFF;font-weight:700;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-    .today-hero{background:linear-gradient(160deg,#FFF 0%,#FFFDF9 100%);border:1.5px solid #E5D6BF}
-    .today-hero.completed{background:linear-gradient(160deg,#FFF 0%,#F0FDF4 100%);border-color:var(--gBorder)}
-    .today-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--primary);background:var(--pLight);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+    .today-hero{background:var(--heroBg);border:1.5px solid var(--border)}
+    .today-hero.completed{border-color:var(--gBorder)}
+    .today-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .today-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--primary);background:var(--pLight);padding:4px 10px;border-radius:999px}
     .today-hero.completed .today-badge{color:var(--green);background:var(--gBg)}
-    .today-date{font-size:19px;font-weight:700;margin:0 0 6px}
-    .today-reading-box{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:18px 16px;margin:14px 0 16px;text-align:center}
-    .today-hero.completed .today-reading-box{background:#DCFCE7;border-color:#BBF7D0}
-    .reading-label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-    .reading-verses{font-size:28px;font-weight:700;color:var(--pDark);margin:0;line-height:1.25}
+    .plan-pill-btn{border:1px solid var(--border);background:var(--soft);color:var(--text);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+    .today-date{font-size:18px;font-weight:700;margin:0 0 6px}
+    .today-reading-box{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:16px 14px;margin:12px 0 14px;text-align:center}
+    .today-hero.completed .today-reading-box{background:var(--gBg);border-color:var(--gBorder)}
+    .reading-label{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+    .reading-verses{font-size:26px;font-weight:700;color:var(--pDark);margin:0;line-height:1.25}
     .today-hero.completed .reading-verses{color:var(--green)}
-    .encouragement{font-size:14px;color:var(--muted);text-align:center;margin:0 0 16px;font-style:italic}
-    .btn-primary-big{width:100%;border:none;border-radius:16px;padding:17px 20px;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#D97706,#B45309);color:#FFF;box-shadow:0 6px 18px rgba(180,83,9,.28)}
+    .free-note-input{width:100%;margin-top:10px;border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:14px;background:var(--surface);color:var(--text);text-align:center}
+    .encouragement{font-size:13.5px;color:var(--muted);text-align:center;margin:0 0 14px;font-style:italic;line-height:1.45}
+    .btn-primary-big{width:100%;border:none;border-radius:16px;padding:16px 20px;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--pGrad);color:#FFF;box-shadow:0 6px 18px rgba(0,0,0,.15)}
     .btn-primary-big:active{transform:scale(.98)}
-    .btn-primary-big.is-done{background:linear-gradient(135deg,#16A34A,#15803D);box-shadow:0 6px 18px rgba(21,128,61,.25)}
+    .btn-primary-big.is-done{background:linear-gradient(135deg,#16A34A,#15803D)}
     .undo-row{text-align:center;margin-top:10px}
     .link-btn{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 8px}
     .reminder-status{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
@@ -67,31 +83,31 @@
     .view-switch{display:inline-flex;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:3px}
     .view-switch button{border:none;background:transparent;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
     .view-switch button.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-    .multi-panel{background:var(--bBg);border:1.5px solid #BFDBFE;border-radius:16px;padding:14px;margin-bottom:14px}
+    .multi-panel{background:var(--bBg);border:1.5px solid #93C5FD;border-radius:16px;padding:14px;margin-bottom:14px}
     .multi-panel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-    .multi-count{font-weight:800;font-size:14px;color:#1E40AF}
+    .multi-count{font-weight:800;font-size:14px;color:var(--blue)}
     .multi-quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-    .chip-btn{border:1px solid #93C5FD;background:#FFF;color:#1E3A8A;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
-    .range-box{background:#FFF;border:1px solid #DBEAFE;border-radius:12px;padding:10px;margin-bottom:10px}
+    .chip-btn{border:1px solid #93C5FD;background:var(--surface);color:var(--text);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
+    .range-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px}
     .range-inputs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
     .range-inputs input[type="date"]{flex:1;min-width:120px;border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13px;background:var(--bg);color:var(--text)}
     .multi-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .btn-bulk-read{border:none;background:var(--gBright);color:#FFF;border-radius:12px;padding:11px 10px;font-size:13px;font-weight:800;cursor:pointer}
-    .btn-bulk-unread{border:1px solid #FCA5A5;background:#FFF;color:var(--danger);border-radius:12px;padding:11px 10px;font-size:13px;font-weight:800;cursor:pointer}
+    .btn-bulk-unread{border:1px solid #FCA5A5;background:var(--surface);color:var(--danger);border-radius:12px;padding:11px 10px;font-size:13px;font-weight:800;cursor:pointer}
     .btn-bulk-read:disabled,.btn-bulk-unread:disabled{opacity:.45;cursor:not-allowed}
     .month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
     .month-nav-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--soft);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text)}
     .month-title{font-size:18px;font-weight:800}
     .weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
     .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-    .cal-day{aspect-ratio:1/1.05;border-radius:12px;border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;cursor:pointer;position:relative}
+    .cal-day{aspect-ratio:1/1.05;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;cursor:pointer;position:relative}
     .cal-day.empty{border:none;background:transparent;cursor:default}
     .cal-day-num{font-size:14px;font-weight:700}
     .cal-day-sub{font-size:9px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
-    .cal-day.is-today{border:2px solid var(--primary);box-shadow:0 0 0 2px rgba(217,119,6,.16)}
+    .cal-day.is-today{border:2px solid var(--primary)}
     .cal-day.is-done{background:var(--gBright);border-color:var(--green);color:#FFF}
     .cal-day.is-done .cal-day-sub{color:rgba(255,255,255,.9)}
-    .cal-day.is-past:not(.is-done){background:#FFFBEB;border-color:#FDE68A}
+    .cal-day.is-past:not(.is-done){background:var(--pLight);border-color:var(--border)}
     .cal-day.is-selected{outline:3px solid var(--blue);outline-offset:-2px}
     .cal-day.is-selected::after{content:"✓";position:absolute;top:2px;right:3px;width:14px;height:14px;border-radius:50%;background:var(--blue);color:#FFF;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center}
     .cal-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;font-size:12px;color:var(--muted)}
@@ -100,7 +116,7 @@
     .year-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
     @media(min-width:520px){.year-grid{grid-template-columns:repeat(3,1fr)}}
     .mini-month{border:1px solid var(--border);border-radius:14px;padding:10px;background:var(--surface);cursor:pointer}
-    .mini-month.has-selected{border:2px solid var(--blue);background:#F8FAFC}
+    .mini-month.has-selected{border:2px solid var(--blue)}
     .mini-month-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:6px}
     .mini-month-count{font-size:11px;color:var(--muted)}
     .mini-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -108,48 +124,55 @@
     .mini-dot.done{background:var(--gBright)}
     .mini-dot.selected{background:var(--blue)!important}
     .mini-dot.today{outline:1.5px solid var(--primary)}
-    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
     .stat-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 8px;text-align:center}
     .stat-val{font-size:22px;font-weight:800;color:var(--primary)}
     .stat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
-    .badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .badge-card{border:1px solid var(--border);border-radius:16px;padding:14px 12px;text-align:center;background:var(--surface)}
-    .badge-card.locked{opacity:.55;filter:grayscale(.8);background:var(--soft)}
-    .badge-card.unlocked{border-color:#FCD34D;background:linear-gradient(180deg,#FFFBEB 0%,#FFF 100%)}
-    .badge-icon{font-size:34px;margin-bottom:6px;display:block}
-    .badge-name{font-weight:800;font-size:14px;margin-bottom:3px}
+    .badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .badge-card{border:1px solid var(--border);border-radius:16px;padding:13px 10px;text-align:center;background:var(--surface)}
+    .badge-card.locked{opacity:.52;filter:grayscale(.8);background:var(--soft)}
+    .badge-card.unlocked{border-color:var(--primary);background:var(--heroBg)}
+    .badge-icon{font-size:32px;margin-bottom:5px;display:block}
+    .badge-name{font-weight:800;font-size:13.5px;margin-bottom:2px}
     .badge-desc{font-size:11px;color:var(--muted)}
     .history-list{display:flex;flex-direction:column;gap:8px}
     .history-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--soft);cursor:pointer;font-size:13px;font-weight:700}
-    .history-row.active-yr{border-color:var(--primary);background:var(--pLight)}
-    .certificate-card{background:linear-gradient(145deg,#FFFDF7 0%,#FEF3C7 100%);border:2px solid #D97706;border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 10px 28px rgba(180,83,9,.14)}
+    .history-row.active-yr{border-color:var(--primary);background:var(--pLight);color:var(--pDark)}
+    .certificate-card{background:var(--heroBg);border:2px solid var(--primary);border-radius:20px;padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
     .certificate-card.locked-cert{background:var(--soft);border:2px dashed var(--border);box-shadow:none}
     .cert-trophy{font-size:48px;margin-bottom:6px}
-    .cert-title{font-size:20px;font-weight:800;color:#92400E;margin:0 0 6px}
-    .cert-name{font-size:24px;font-weight:700;color:var(--text);margin:8px 0;border-bottom:1.5px solid #D97706;display:inline-block;padding:0 18px 4px}
+    .cert-title{font-size:20px;font-weight:800;color:var(--pDark);margin:0 0 6px}
+    .cert-name{font-size:24px;font-weight:700;color:var(--text);margin:8px 0;border-bottom:1.5px solid var(--primary);display:inline-block;padding:0 18px 4px}
     .btn-secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .btn-gold{border:none;background:linear-gradient(135deg,#D97706,#B45309);color:#FFF;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px}
+    .btn-gold{border:none;background:var(--pGrad);color:#FFF;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px}
     .setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft)}
     .setting-row:last-child{border-bottom:none}
     .setting-label{font-weight:700;font-size:14px}
     .setting-hint{font-size:12px;color:var(--muted);margin-top:2px}
     input[type="text"],input[type="time"],select{border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:14px;background:var(--bg);color:var(--text);font-family:inherit}
+    .theme-swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+    .swatch-btn{border:2px solid var(--border);border-radius:12px;padding:9px 6px;background:var(--surface);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+    .swatch-btn.active{border-color:var(--primary);background:var(--pLight);color:var(--pDark)}
+    .swatch-dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex-shrink:0}
+    .pet-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+    .pet-pick-btn{border:2px solid var(--border);border-radius:12px;padding:8px 4px;background:var(--surface);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .pet-pick-btn.active{border-color:var(--primary);background:var(--pLight);color:var(--pDark)}
     .switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0}
     .switch input{opacity:0;width:0;height:0}
     .slider{position:absolute;cursor:pointer;inset:0;background:#D6D3D1;transition:.25s;border-radius:999px}
     .slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;bottom:3px;background:#FFF;transition:.25s;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.2)}
     input:checked+.slider{background:var(--gBright)}
     input:checked+.slider:before{transform:translateX(20px)}
-    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:6px 8px calc(8px + var(--sb));display:grid;grid-template-columns:repeat(4,1fr)}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--surface);border-top:1px solid var(--border);padding:6px 8px calc(8px + var(--sb));display:grid;grid-template-columns:repeat(4,1fr)}
     .nav-item{border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;font-size:11px;font-weight:700;cursor:pointer}
     .nav-item.active{color:var(--primary)}
     .nav-icon{font-size:20px;line-height:1}
     .modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(28,25,23,.55);display:none;align-items:flex-end;justify-content:center;padding:16px}
     .modal-backdrop.open{display:flex}
     @media(min-width:520px){.modal-backdrop{align-items:center}}
-    .modal-sheet{background:var(--surface);border-radius:22px;width:100%;max-width:440px;padding:22px 20px;box-shadow:0 20px 45px rgba(0,0,0,.22);max-height:88vh;overflow-y:auto}
+    .modal-sheet{background:var(--surface);color:var(--text);border-radius:22px;width:100%;max-width:440px;padding:22px 20px;box-shadow:0 20px 45px rgba(0,0,0,.22);max-height:88vh;overflow-y:auto}
     .modal-title{font-size:19px;font-weight:800;margin:0 0 8px}
-    .modal-close{float:right;border:none;background:var(--soft);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+    .modal-close{float:right;border:none;background:var(--soft);color:var(--text);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
     #confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
     .section-title{font-size:16px;font-weight:800;margin:0 0 12px}
     .install-steps{font-size:13px;padding-left:18px;margin:6px 0 12px}
@@ -161,16 +184,14 @@
 
 <header class="app-header">
   <div class="header-inner">
-    <div class="brand">
-      <div class="brand-icon">📖</div>
-      <div class="brand-title" id="hdrTitle">Bible Reading Plan</div>
-    </div>
+    <div class="brand"><div class="brand-icon">📖</div><div class="brand-title" id="hdrTitle">Bible Reading Plan</div></div>
     <div class="header-actions">
       <div class="lang-toggle">
         <button class="lang-btn active" id="btnLangEn" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" id="btnLangRo" onclick="setLanguage('ro')">RO</button>
       </div>
-      <button class="icon-btn" onclick="openInstallModal()">📲</button>
+      <button class="icon-btn" title="Theme" onclick="cycleTheme()">🎨</button>
+      <button class="icon-btn" title="Install" onclick="openInstallModal()">📲</button>
     </div>
   </div>
 </header>
@@ -187,24 +208,27 @@
       <button class="banner-btn" style="background:#DC2626;" onclick="toggleTodayComplete()" id="inAppNagBtn"></button>
     </div>
 
+    <div class="pet-card" onclick="pokePet()">
+      <div class="pet-avatar" id="petAvatarBox"></div>
+      <div class="pet-bubble"><div class="pet-name" id="petNameLabel"></div><div class="pet-msg" id="petMessageText"></div></div>
+    </div>
+
     <div class="card">
-      <div class="progress-top">
-        <div class="progress-count" id="progressText"></div>
-        <div class="progress-pct" id="progressPct">0%</div>
-      </div>
+      <div class="progress-top"><div class="progress-count" id="progressText"></div><div class="progress-pct" id="progressPct">0%</div></div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="progress-meta">
-        <span id="progressYearLabel"></span>
-        <span class="streak-pill" id="streakPill"></span>
-      </div>
+      <div class="progress-meta"><span id="progressYearLabel"></span><span class="streak-pill" id="streakPill"></span></div>
     </div>
 
     <div class="card today-hero" id="todayHeroCard">
-      <div class="today-badge" id="todayStatusBadge"></div>
+      <div class="today-top-row">
+        <div class="today-badge" id="todayStatusBadge"></div>
+        <button class="plan-pill-btn" id="todayPlanPill" onclick="switchTab('settings')"></button>
+      </div>
       <h1 class="today-date" id="todayDateDisplay"></h1>
       <div class="today-reading-box">
         <div class="reading-label" id="readingLabel"></div>
         <p class="reading-verses serif" id="todayReadingDisplay"></p>
+        <input type="text" class="free-note-input" id="freeNoteToday" style="display:none;" oninput="saveFreeNoteToday(this.value)" />
       </div>
       <p class="encouragement" id="todayEncouragement"></p>
       <button class="btn-primary-big" id="btnMarkToday" onclick="toggleTodayComplete()">
@@ -228,19 +252,13 @@
     <div class="card">
       <div class="year-bar">
         <button class="year-bar-btn" onclick="changeViewYear(-1)">‹</button>
-        <div class="year-bar-label">
-          <span id="calYearDisplay">2026</span>
-          <span class="year-pill-tag" id="calYearTag"></span>
-        </div>
+        <div class="year-bar-label"><span id="calYearDisplay">2026</span><span class="year-pill-tag" id="calYearTag"></span></div>
         <button class="year-bar-btn" onclick="changeViewYear(1)">›</button>
       </div>
-
       <div class="cal-controls">
         <h2 class="section-title" style="margin:0;" id="calSectionTitle"></h2>
         <div class="cal-controls-right">
-          <button class="multi-toggle-btn" id="btnMultiToggle" onclick="toggleMultiSelectMode()">
-            <span>☑️</span><span id="btnMultiToggleTxt"></span>
-          </button>
+          <button class="multi-toggle-btn" id="btnMultiToggle" onclick="toggleMultiSelectMode()"><span>☑️</span><span id="btnMultiToggleTxt"></span></button>
           <div class="view-switch">
             <button id="btnViewMonth" class="active" onclick="setCalendarMode('month')"></button>
             <button id="btnViewYear" onclick="setCalendarMode('year')"></button>
@@ -251,7 +269,7 @@
       <div class="multi-panel" id="multiPanel" style="display:none;">
         <div class="multi-panel-top">
           <div class="multi-count" id="multiSelectedCount"></div>
-          <button class="link-btn" style="color:#1E40AF;font-weight:700;" onclick="clearSelection()" id="btnClearSelection"></button>
+          <button class="link-btn" style="color:var(--blue);font-weight:700;" onclick="clearSelection()" id="btnClearSelection"></button>
         </div>
         <div class="multi-quick-row">
           <button class="chip-btn" onclick="selectCurrentMonth()" id="btnChipMonth"></button>
@@ -261,13 +279,12 @@
         <div class="range-box" id="rangeBox" style="display:none;">
           <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--muted);" id="rangeTitle"></div>
           <div class="range-inputs">
-            <input type="date" id="rangeStartInput" />
-            <span style="font-weight:700;">→</span>
+            <input type="date" id="rangeStartInput" /><span style="font-weight:700;">→</span>
             <input type="date" id="rangeEndInput" />
             <button class="banner-btn" style="background:var(--blue);" onclick="applyDateRangeSelection()" id="btnApplyRange"></button>
           </div>
         </div>
-        <div style="font-size:12px;color:#1E3A8A;margin-bottom:10px;" id="multiHintText"></div>
+        <div style="font-size:12px;color:var(--blue);margin-bottom:10px;" id="multiHintText"></div>
         <div class="multi-actions">
           <button class="btn-bulk-read" id="btnBulkMarkRead" onclick="applyBulkStatus(true)" disabled></button>
           <button class="btn-bulk-unread" id="btnBulkMarkUnread" onclick="applyBulkStatus(false)" disabled></button>
@@ -285,10 +302,9 @@
         <div class="cal-legend">
           <span class="legend-item"><span class="legend-dot" style="background:var(--gBright);"></span> <span id="legDone"></span></span>
           <span class="legend-item"><span class="legend-dot" style="border:2px solid var(--primary);"></span> <span id="legToday"></span></span>
-          <span class="legend-item"><span class="legend-dot" style="background:#FFFBEB;border:1px solid #FDE68A;"></span> <span id="legPast"></span></span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--pLight);border:1px solid var(--border);"></span> <span id="legPast"></span></span>
         </div>
       </div>
-
       <div id="calYearContainer" style="display:none;"><div class="year-grid" id="yearGrid"></div></div>
     </div>
   </section>
@@ -300,13 +316,11 @@
       <div class="year-bar-label"><span id="awardYearDisplay">2026</span></div>
       <button class="year-bar-btn" onclick="changeViewYear(1)">›</button>
     </div>
-
     <div class="stats-grid">
       <div class="stat-box"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl" id="statTotalLbl"></div></div>
       <div class="stat-box"><div class="stat-val" id="statStreak">0</div><div class="stat-lbl" id="statStreakLbl"></div></div>
       <div class="stat-box"><div class="stat-val" id="statBest">0</div><div class="stat-lbl" id="statBestLbl"></div></div>
     </div>
-
     <div class="card" style="padding:0;border:none;background:transparent;box-shadow:none;">
       <div class="certificate-card" id="grandAwardCard">
         <div class="cert-trophy" id="certTrophyIcon">🏆</div>
@@ -317,20 +331,28 @@
         <button class="btn-gold" id="btnShareAward" onclick="shareOrSaveAward()"><span>🎖️</span><span id="btnShareAwardText"></span></button>
       </div>
     </div>
-
-    <div class="card">
-      <h2 class="section-title" id="badgesTitle"></h2>
-      <div class="badges-grid" id="badgesGrid"></div>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title" id="historyTitle"></h2>
-      <div class="history-list" id="historyList"></div>
-    </div>
+    <div class="card"><h2 class="section-title" id="badgesTitle"></h2><div class="badges-grid" id="badgesGrid"></div></div>
+    <div class="card"><h2 class="section-title" id="historyTitle"></h2><div class="history-list" id="historyList"></div></div>
   </section>
 
   <!-- SETTINGS -->
   <section id="tab-settings" class="tab-view">
+    <div class="card">
+      <h2 class="section-title" id="setStyleTitle"></h2>
+      <div style="font-size:13px;font-weight:700;" id="setThemeLbl"></div>
+      <div class="theme-swatches" id="themeSwatches"></div>
+      <div style="font-size:13px;font-weight:700;margin-top:14px;" id="setPetLbl"></div>
+      <div class="pet-picker" id="petPicker"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" id="setPlanTitle"></h2>
+      <div class="setting-row">
+        <div><div class="setting-label" id="setPlanModeLbl"></div><div class="setting-hint" id="setPlanModeHint"></div></div>
+        <select id="selectPlanMode" onchange="setPlanMode(this.value)" style="max-width:175px;"></select>
+      </div>
+    </div>
+
     <div class="card">
       <h2 class="section-title" id="setProfileTitle"></h2>
       <div class="setting-row">
@@ -404,7 +426,8 @@
     <h3 class="modal-title" id="modalDayDate"></h3>
     <div class="today-reading-box" style="margin:12px 0;">
       <div class="reading-label" id="modalDayReadingLbl"></div>
-      <p class="reading-verses serif" id="modalDayVerses" style="font-size:23px;"></p>
+      <p class="reading-verses serif" id="modalDayVerses" style="font-size:22px;"></p>
+      <input type="text" class="free-note-input" id="freeNoteModal" style="display:none;" oninput="saveFreeNoteModal(this.value)" />
     </div>
     <button class="btn-primary-big" id="modalDayToggleBtn" onclick="toggleSelectedModalDay()"></button>
   </div>
@@ -412,7 +435,7 @@
 
 <div class="modal-backdrop" id="celebrationModal" onclick="if(event.target===this) closeModal('celebrationModal')">
   <div class="modal-sheet" style="text-align:center;">
-    <div style="font-size:52px;margin-bottom:6px;">🎉</div>
+    <div id="celebPetBox" style="display:flex;justify-content:center;margin-bottom:6px;"></div>
     <h3 class="modal-title" id="celebTitle"></h3>
     <p id="celebSubtitle" style="font-size:14px;color:var(--muted);margin:6px 0 18px;"></p>
     <button class="btn-gold" onclick="closeModal('celebrationModal')" id="celebCloseBtn"></button>
@@ -431,62 +454,187 @@
 </div>
 
 <script>
-const BOOKS={gen:{ro:"Geneza",en:"Genesis"},ex:{ro:"Exodul",en:"Exodus"},lev:{ro:"Levitic",en:"Leviticus"},num:{ro:"Numeri",en:"Numbers"},deut:{ro:"Deuteronom",en:"Deuteronomy"},ios:{ro:"Iosua",en:"Joshua"},jud:{ro:"Judecătorii",en:"Judges"},rut:{ro:"Rut",en:"Ruth"},sam1:{ro:"1 Samuel",en:"1 Samuel"},sam2:{ro:"2 Samuel",en:"2 Samuel"},reg1:{ro:"1 Regi",en:"1 Kings"},reg2:{ro:"2 Regi",en:"2 Kings"},cro1:{ro:"1 Cronici",en:"1 Chronicles"},cro2:{ro:"2 Cronici",en:"2 Chronicles"},ezra:{ro:"Ezra",en:"Ezra"},neem:{ro:"Neemia",en:"Nehemiah"},est:{ro:"Estera",en:"Esther"},iov:{ro:"Iov",en:"Job"},ps:{ro:"Psalmi",en:"Psalms"},prov:{ro:"Proverbe",en:"Proverbs"},ecl:{ro:"Eclesiastul",en:"Ecclesiastes"},cant:{ro:"Cântarea",en:"Song of Solomon"},isa:{ro:"Isaia",en:"Isaiah"},ier:{ro:"Ieremia",en:"Jeremiah"},plan:{ro:"Plângeri",en:"Lamentations"},ezec:{ro:"Ezechiel",en:"Ezekiel"},dan:{ro:"Daniel",en:"Daniel"},osea:{ro:"Osea",en:"Hosea"},ioel:{ro:"Ioel",en:"Joel"},amos:{ro:"Amos",en:"Amos"},obad:{ro:"Obadia",en:"Obadiah"},iona:{ro:"Iona",en:"Jonah"},mica:{ro:"Mica",en:"Micah"},naum:{ro:"Naum",en:"Nahum"},hab:{ro:"Habacuc",en:"Habakkuk"},tef:{ro:"Țefania",en:"Zephaniah"},hag:{ro:"Hagai",en:"Haggai"},zah:{ro:"Zaharia",en:"Zechariah"},mal:{ro:"Maleahi",en:"Malachi"},mat:{ro:"Matei",en:"Matthew"},mar:{ro:"Marcu",en:"Mark"},luc:{ro:"Luca",en:"Luke"},ioan:{ro:"Ioan",en:"John"},fapt:{ro:"Faptele",en:"Acts"},rom:{ro:"Romani",en:"Romans"},cor1:{ro:"1 Corinteni",en:"1 Corinthians"},cor2:{ro:"2 Corinteni",en:"2 Corinthians"},gal:{ro:"Galateni",en:"Galatians"},efes:{ro:"Efeseni",en:"Ephesians"},fil:{ro:"Filipeni",en:"Philippians"},col:{ro:"Coloseni",en:"Colossians"},tes1:{ro:"1 Tesaloniceni",en:"1 Thessalonians"},tes2:{ro:"2 Tesaloniceni",en:"2 Thessalonians"},tim1:{ro:"1 Timotei",en:"1 Timothy"},tim2:{ro:"2 Timotei",en:"2 Timothy"},tit:{ro:"Tit",en:"Titus"},flm:{ro:"Filimon",en:"Philemon"},evr:{ro:"Evrei",en:"Hebrews"},iac:{ro:"Iacov",en:"James"},pet1:{ro:"1 Petru",en:"1 Peter"},pet2:{ro:"2 Petru",en:"2 Peter"},ioa1:{ro:"1 Ioan",en:"1 John"},ioa2:{ro:"2 Ioan",en:"2 John"},ioa3:{ro:"3 Ioan",en:"3 John"},iuda:{ro:"Iuda",en:"Jude"},apoc:{ro:"Apocalipsa",en:"Revelation"}};
+const BOOKS={};
+("gen:Geneza|Genesis,ex:Exodul|Exodus,lev:Levitic|Leviticus,num:Numeri|Numbers,deut:Deuteronom|Deuteronomy,ios:Iosua|Joshua,jud:Judecătorii|Judges,rut:Rut|Ruth,sam1:1 Samuel|1 Samuel,sam2:2 Samuel|2 Samuel,reg1:1 Regi|1 Kings,reg2:2 Regi|2 Kings,cro1:1 Cronici|1 Chronicles,cro2:2 Cronici|2 Chronicles,ezra:Ezra|Ezra,neem:Neemia|Nehemiah,est:Estera|Esther,iov:Iov|Job,ps:Psalmi|Psalms,prov:Proverbe|Proverbs,ecl:Eclesiastul|Ecclesiastes,cant:Cântarea|Song of Solomon,isa:Isaia|Isaiah,ier:Ieremia|Jeremiah,plan:Plângeri|Lamentations,ezec:Ezechiel|Ezekiel,dan:Daniel|Daniel,osea:Osea|Hosea,ioel:Ioel|Joel,amos:Amos|Amos,obad:Obadia|Obadiah,iona:Iona|Jonah,mica:Mica|Micah,naum:Naum|Nahum,hab:Habacuc|Habakkuk,tef:Țefania|Zephaniah,hag:Hagai|Haggai,zah:Zaharia|Zechariah,mal:Maleahi|Malachi,mat:Matei|Matthew,mar:Marcu|Mark,luc:Luca|Luke,ioan:Ioan|John,fapt:Faptele|Acts,rom:Romani|Romans,cor1:1 Corinteni|1 Corinthians,cor2:2 Corinteni|2 Corinthians,gal:Galateni|Galatians,efes:Efeseni|Ephesians,fil:Filipeni|Philippians,col:Coloseni|Colossians,tes1:1 Tesaloniceni|1 Thessalonians,tes2:2 Tesaloniceni|2 Thessalonians,tim1:1 Timotei|1 Timothy,tim2:2 Timotei|2 Timothy,tit:Tit|Titus,flm:Filimon|Philemon,evr:Evrei|Hebrews,iac:Iacov|James,pet1:1 Petru|1 Peter,pet2:2 Petru|2 Peter,ioa1:1 Ioan|1 John,ioa2:2 Ioan|2 John,ioa3:3 Ioan|3 John,iuda:Iuda|Jude,apoc:Apocalipsa|Revelation")
+.split(",").forEach(s=>{const[k,v]=s.split(":"),[ro,en]=v.split("|");BOOKS[k]={ro,en};});
 
-const PLAN=[
-  [[["gen","1-3"]],[["gen","4-6"]],[["gen","7-9"]],[["gen","10-12"]],[["gen","13-15"]],[["gen","16-18"]],[["gen","19-21"]],[["gen","22-24"]],[["gen","25-27"]],[["gen","28-30"]],[["gen","31-33"]],[["gen","34-36"]],[["gen","37-39"]],[["gen","40-42"]],[["gen","43-45"]],[["gen","46-48"]],[["gen","49-50"],["ex","1"]],[["ex","2-4"]],[["ex","5-7"]],[["ex","8-10"]],[["ex","11-13"]],[["ex","14-16"]],[["ex","17-19"]],[["ex","20-22"]],[["ex","23-25"]],[["ex","26-28"]],[["ex","29-31"]],[["ex","32-34"]],[["ex","35-37"]],[["ex","38-39"]],[["ex","40"]]],
-  [[["lev","1-3"]],[["lev","4-6"]],[["lev","7-8"]],[["lev","9-10"]],[["lev","11-13"]],[["lev","14-15"]],[["lev","16-18"]],[["lev","19-21"]],[["lev","22-23"]],[["lev","24-25"]],[["lev","26-27"]],[["num","1-2"]],[["num","3-4"]],[["num","5-6"]],[["num","7"]],[["num","8-9"]],[["num","10-11"]],[["num","12-13"]],[["num","14-15"]],[["num","16-18"]],[["num","19-20"]],[["num","21-22"]],[["num","23-25"]],[["num","26-27"]],[["num","28-29"]],[["num","30-31"]],[["num","32-33"]],[["num","34-36"]]],
-  [[["deut","1-2"]],[["deut","3-4"]],[["deut","5-7"]],[["deut","8-10"]],[["deut","11-13"]],[["deut","14-16"]],[["deut","17-20"]],[["deut","21-23"]],[["deut","24-27"]],[["deut","28"]],[["deut","29-31"]],[["deut","32-34"]],[["ios","1-3"]],[["ios","4-6"]],[["ios","7-8"]],[["ios","9-10"]],[["ios","11-13"]],[["ios","14-16"]],[["ios","17-19"]],[["ios","20-21"]],[["ios","22-24"]],[["jud","1-2"]],[["jud","3-5"]],[["jud","6-7"]],[["jud","8-9"]],[["jud","10-11"]],[["jud","12-14"]],[["jud","15-17"]],[["jud","18-19"]],[["jud","20-21"]],[["rut","1-4"]]],
-  [[["sam1","1-3"]],[["sam1","4-7"]],[["sam1","8-11"]],[["sam1","12-14:23"]],[["sam1","14:24-16"]],[["sam1","17-18"]],[["sam1","19-21"]],[["sam1","22-24"]],[["sam1","25-27"]],[["sam1","28-31"]],[["sam2","1-2"]],[["sam2","3-5"]],[["sam2","6-9"]],[["sam2","10-12"]],[["sam2","13-14"]],[["sam2","15-16"]],[["sam2","17-18"]],[["sam2","19-20"]],[["sam2","21-22"]],[["sam2","23-24"]],[["reg1","1-2:25"]],[["reg1","2:26-4"]],[["reg1","5-7"]],[["reg1","8"]],[["reg1","9-11"]],[["reg1","12-13"]],[["reg1","14-15"]],[["reg1","16-18"]],[["reg1","19-20"]],[["reg1","21-22"]]],
-  [[["reg2","1-3"]],[["reg2","4-5"]],[["reg2","6-8"]],[["reg2","9-10"]],[["reg2","11-13"]],[["reg2","14-15"]],[["reg2","16-17"]],[["reg2","18-20"]],[["reg2","21-23:20"]],[["reg2","23:21-25"]],[["cro1","1-2"]],[["cro1","3-5"]],[["cro1","6-7"]],[["cro1","8-10"]],[["cro1","11-13"]],[["cro1","14-16"]],[["cro1","17-20"]],[["cro1","21-23"]],[["cro1","24-26"]],[["cro1","27-29"]],[["cro2","1-3"]],[["cro2","4-6"]],[["cro2","7-9"]],[["cro2","10-13"]],[["cro2","14-17"]],[["cro2","18-20"]],[["cro2","21-24"]],[["cro2","25-27"]],[["cro2","28-30"]],[["cro2","31-33"]],[["cro2","34-36"]]],
-  [[["ezra","1-2"]],[["ezra","3-5"]],[["ezra","6-7"]],[["ezra","8-9"]],[["ezra","10"]],[["neem","1-3"]],[["neem","4-6"]],[["neem","7-8"]],[["neem","9-10"]],[["neem","11-12"]],[["neem","13"]],[["est","1-3"]],[["est","4-7"]],[["est","8-10"]],[["iov","1-4"]],[["iov","5-8"]],[["iov","9-12"]],[["iov","13-16"]],[["iov","17-20"]],[["iov","21-24"]],[["iov","25-29"]],[["iov","30-33"]],[["iov","34-37"]],[["iov","38-40"]],[["iov","41-42"]],[["ps","1-9"]],[["ps","10-17"]],[["ps","18-22"]],[["ps","23-30"]],[["ps","31-35"]]],
-  [[["ps","36-39"]],[["ps","40-45"]],[["ps","46-51"]],[["ps","52-59"]],[["ps","60-66"]],[["ps","67-71"]],[["ps","72-77"]],[["ps","78-80"]],[["ps","81-87"]],[["ps","88-91"]],[["ps","92-100"]],[["ps","101-105"]],[["ps","106-108"]],[["ps","109-118"]],[["ps","119"]],[["ps","120-131"]],[["ps","132-138"]],[["ps","139-143"]],[["ps","144-150"]],[["prov","1-3"]],[["prov","4-7"]],[["prov","8-11"]],[["prov","12-15"]],[["prov","16-19"]],[["prov","20-22"]],[["prov","23-26"]],[["prov","27-31"]],[["ecl","1-4"]],[["ecl","5-8"]],[["ecl","9-12"]],[["cant","1-8"]]],
-  [[["isa","1-4"]],[["isa","5-9"]],[["isa","10-14"]],[["isa","15-21"]],[["isa","22-26"]],[["isa","27-31"]],[["isa","32-37"]],[["isa","38-42"]],[["isa","43-46"]],[["isa","47-51"]],[["isa","52-57"]],[["isa","58-63"]],[["isa","64-66"]],[["ier","1-3"]],[["ier","4-6"]],[["ier","7-10"]],[["ier","11-14"]],[["ier","15-18"]],[["ier","19-22"]],[["ier","23-25"]],[["ier","26-28"]],[["ier","29-31"]],[["ier","32-33"]],[["ier","34-36"]],[["ier","37-40"]],[["ier","41-44"]],[["ier","45-48"]],[["ier","49-50"]],[["ier","51-52"]],[["plan","1-2"]],[["plan","3-5"]]],
-  [[["ezec","1-4"]],[["ezec","5-9"]],[["ezec","10-13"]],[["ezec","14-16"]],[["ezec","17-19"]],[["ezec","20-21"]],[["ezec","22-24"]],[["ezec","25-28"]],[["ezec","29-32"]],[["ezec","33-36"]],[["ezec","37-39"]],[["ezec","40-42"]],[["ezec","43-45"]],[["ezec","46-48"]],[["dan","1-3"]],[["dan","4-6"]],[["dan","7-9"]],[["dan","10-12"]],[["osea","1-6"]],[["osea","7-14"]],[["ioel","1-3"]],[["amos","1-5"]],[["amos","6-9"],["obad","1"]],[["iona","1-4"]],[["mica","1-7"]],[["naum","1-3"],["hab","1-3"]],[["tef","1-3"],["hag","1-2"]],[["zah","1-7"]],[["zah","8-14"]],[["mal","1-4"]]],
-  [[["mat","1-4"]],[["mat","5-6"]],[["mat","7-9"]],[["mat","10-11"]],[["mat","12"]],[["mat","13-14"]],[["mat","15-17"]],[["mat","18-20"]],[["mat","21-22"]],[["mat","23-24"]],[["mat","25-26"]],[["mat","27-28"]],[["mar","1-3"]],[["mar","4-5"]],[["mar","6-7"]],[["mar","8-9"]],[["mar","10-11"]],[["mar","12-13"]],[["mar","14-16"]],[["luc","1"]],[["luc","2-3"]],[["luc","4-5"]],[["luc","6-7"]],[["luc","8-9"]],[["luc","10-11"]],[["luc","12-13"]],[["luc","14-16"]],[["luc","17-18"]],[["luc","19-20"]],[["luc","21-22"]],[["luc","23-24"]]],
-  [[["ioan","1-3"]],[["ioan","4-5"]],[["ioan","6-8"]],[["ioan","9-10"]],[["ioan","11-12"]],[["ioan","13-16"]],[["ioan","17-18"]],[["ioan","19-21"]],[["fapt","1-3"]],[["fapt","4-6"]],[["fapt","7-8"]],[["fapt","9-10"]],[["fapt","11-13"]],[["fapt","14-16"]],[["fapt","17-19"]],[["fapt","20-22"]],[["fapt","23-25"]],[["fapt","26-28"]],[["rom","1-3"]],[["rom","4-7"]],[["rom","8-10"]],[["rom","11-13"]],[["rom","14-16"]],[["cor1","1-4"]],[["cor1","5-9"]],[["cor1","10-13"]],[["cor1","14-16"]],[["cor2","1-4"]],[["cor2","5-8"]],[["cor2","9-13"]]],
-  [[["gal","1-3"]],[["gal","4-6"]],[["efes","1-3"]],[["efes","4-6"]],[["fil","1-4"]],[["col","1-4"]],[["tes1","1-5"]],[["tes2","1-3"]],[["tim1","1-6"]],[["tim2","1-4"]],[["tit","1-3"],["flm","1"]],[["evr","1-4"]],[["evr","5-7"]],[["evr","8-10"]],[["evr","11-13"]],[["iac","1-5"]],[["pet1","1-2"]],[["pet1","3-5"]],[["pet2","1-3"]],[["ioa1","1-3"]],[["ioa1","4-5"]],[["ioa2","1"],["ioa3","1"],["iuda","1"]],[["apoc","1-2"]],[["apoc","3-5"]],[["apoc","6-8"]],[["apoc","9-11"]],[["apoc","12-13"]],[["apoc","14-16"]],[["apoc","17-18"]],[["apoc","19-20"]],[["apoc","21-22"]]]
+const PLAN_RAW=[
+"gen 1-3|gen 4-6|gen 7-9|gen 10-12|gen 13-15|gen 16-18|gen 19-21|gen 22-24|gen 25-27|gen 28-30|gen 31-33|gen 34-36|gen 37-39|gen 40-42|gen 43-45|gen 46-48|gen 49-50,ex 1|ex 2-4|ex 5-7|ex 8-10|ex 11-13|ex 14-16|ex 17-19|ex 20-22|ex 23-25|ex 26-28|ex 29-31|ex 32-34|ex 35-37|ex 38-39|ex 40",
+"lev 1-3|lev 4-6|lev 7-8|lev 9-10|lev 11-13|lev 14-15|lev 16-18|lev 19-21|lev 22-23|lev 24-25|lev 26-27|num 1-2|num 3-4|num 5-6|num 7|num 8-9|num 10-11|num 12-13|num 14-15|num 16-18|num 19-20|num 21-22|num 23-25|num 26-27|num 28-29|num 30-31|num 32-33|num 34-36",
+"deut 1-2|deut 3-4|deut 5-7|deut 8-10|deut 11-13|deut 14-16|deut 17-20|deut 21-23|deut 24-27|deut 28|deut 29-31|deut 32-34|ios 1-3|ios 4-6|ios 7-8|ios 9-10|ios 11-13|ios 14-16|ios 17-19|ios 20-21|ios 22-24|jud 1-2|jud 3-5|jud 6-7|jud 8-9|jud 10-11|jud 12-14|jud 15-17|jud 18-19|jud 20-21|rut 1-4",
+"sam1 1-3|sam1 4-7|sam1 8-11|sam1 12-14:23|sam1 14:24-16|sam1 17-18|sam1 19-21|sam1 22-24|sam1 25-27|sam1 28-31|sam2 1-2|sam2 3-5|sam2 6-9|sam2 10-12|sam2 13-14|sam2 15-16|sam2 17-18|sam2 19-20|sam2 21-22|sam2 23-24|reg1 1-2:25|reg1 2:26-4|reg1 5-7|reg1 8|reg1 9-11|reg1 12-13|reg1 14-15|reg1 16-18|reg1 19-20|reg1 21-22",
+"reg2 1-3|reg2 4-5|reg2 6-8|reg2 9-10|reg2 11-13|reg2 14-15|reg2 16-17|reg2 18-20|reg2 21-23:20|reg2 23:21-25|cro1 1-2|cro1 3-5|cro1 6-7|cro1 8-10|cro1 11-13|cro1 14-16|cro1 17-20|cro1 21-23|cro1 24-26|cro1 27-29|cro2 1-3|cro2 4-6|cro2 7-9|cro2 10-13|cro2 14-17|cro2 18-20|cro2 21-24|cro2 25-27|cro2 28-30|cro2 31-33|cro2 34-36",
+"ezra 1-2|ezra 3-5|ezra 6-7|ezra 8-9|ezra 10|neem 1-3|neem 4-6|neem 7-8|neem 9-10|neem 11-12|neem 13|est 1-3|est 4-7|est 8-10|iov 1-4|iov 5-8|iov 9-12|iov 13-16|iov 17-20|iov 21-24|iov 25-29|iov 30-33|iov 34-37|iov 38-40|iov 41-42|ps 1-9|ps 10-17|ps 18-22|ps 23-30|ps 31-35",
+"ps 36-39|ps 40-45|ps 46-51|ps 52-59|ps 60-66|ps 67-71|ps 72-77|ps 78-80|ps 81-87|ps 88-91|ps 92-100|ps 101-105|ps 106-108|ps 109-118|ps 119|ps 120-131|ps 132-138|ps 139-143|ps 144-150|prov 1-3|prov 4-7|prov 8-11|prov 12-15|prov 16-19|prov 20-22|prov 23-26|prov 27-31|ecl 1-4|ecl 5-8|ecl 9-12|cant 1-8",
+"isa 1-4|isa 5-9|isa 10-14|isa 15-21|isa 22-26|isa 27-31|isa 32-37|isa 38-42|isa 43-46|isa 47-51|isa 52-57|isa 58-63|isa 64-66|ier 1-3|ier 4-6|ier 7-10|ier 11-14|ier 15-18|ier 19-22|ier 23-25|ier 26-28|ier 29-31|ier 32-33|ier 34-36|ier 37-40|ier 41-44|ier 45-48|ier 49-50|ier 51-52|plan 1-2|plan 3-5",
+"ezec 1-4|ezec 5-9|ezec 10-13|ezec 14-16|ezec 17-19|ezec 20-21|ezec 22-24|ezec 25-28|ezec 29-32|ezec 33-36|ezec 37-39|ezec 40-42|ezec 43-45|ezec 46-48|dan 1-3|dan 4-6|dan 7-9|dan 10-12|osea 1-6|osea 7-14|ioel 1-3|amos 1-5|amos 6-9,obad 1|iona 1-4|mica 1-7|naum 1-3,hab 1-3|tef 1-3,hag 1-2|zah 1-7|zah 8-14|mal 1-4",
+"mat 1-4|mat 5-6|mat 7-9|mat 10-11|mat 12|mat 13-14|mat 15-17|mat 18-20|mat 21-22|mat 23-24|mat 25-26|mat 27-28|mar 1-3|mar 4-5|mar 6-7|mar 8-9|mar 10-11|mar 12-13|mar 14-16|luc 1|luc 2-3|luc 4-5|luc 6-7|luc 8-9|luc 10-11|luc 12-13|luc 14-16|luc 17-18|luc 19-20|luc 21-22|luc 23-24",
+"ioan 1-3|ioan 4-5|ioan 6-8|ioan 9-10|ioan 11-12|ioan 13-16|ioan 17-18|ioan 19-21|fapt 1-3|fapt 4-6|fapt 7-8|fapt 9-10|fapt 11-13|fapt 14-16|fapt 17-19|fapt 20-22|fapt 23-25|fapt 26-28|rom 1-3|rom 4-7|rom 8-10|rom 11-13|rom 14-16|cor1 1-4|cor1 5-9|cor1 10-13|cor1 14-16|cor2 1-4|cor2 5-8|cor2 9-13",
+"gal 1-3|gal 4-6|efes 1-3|efes 4-6|fil 1-4|col 1-4|tes1 1-5|tes2 1-3|tim1 1-6|tim2 1-4|tit 1-3,flm 1|evr 1-4|evr 5-7|evr 8-10|evr 11-13|iac 1-5|pet1 1-2|pet1 3-5|pet2 1-3|ioa1 1-3|ioa1 4-5|ioa2 1,ioa3 1,iuda 1|apoc 1-2|apoc 3-5|apoc 6-8|apoc 9-11|apoc 12-13|apoc 14-16|apoc 17-18|apoc 19-20|apoc 21-22"
 ];
+const PLAN = PLAN_RAW.map(m => m.split("|").map(d => d.split(",").map(p => p.split(" "))));
+
+function buildChapterSchedule(seq){
+  const list=[]; seq.forEach(([b,n])=>{for(let c=1;c<=n;c++)list.push([b,c]);});
+  const days=[]; let idx=0;
+  for(let d=0;d<365;d++){
+    const target=Math.round(((d+1)*list.length)/365);
+    const slice=list.slice(idx,target); idx=target;
+    if(!slice.length){days.push([list[list.length-1]]);continue;}
+    const groups=[];
+    slice.forEach(([b,c])=>{
+      const last=groups[groups.length-1];
+      if(last && last[0]===b) last[2]=c; else groups.push([b,c,c]);
+    });
+    days.push(groups.map(([b,s,e])=>[b, s===e?String(s):`${s}-${e}`]));
+  }
+  return days;
+}
+const NT_PS_PLAN = buildChapterSchedule([["mat",28],["mar",16],["luc",24],["ioan",21],["fapt",28],["rom",16],["cor1",16],["cor2",13],["gal",6],["efes",6],["fil",4],["col",4],["tes1",5],["tes2",3],["tim1",6],["tim2",4],["tit",3],["flm",1],["evr",13],["iac",5],["pet1",5],["pet2",3],["ioa1",5],["ioa2",1],["ioa3",1],["iuda",1],["apoc",22],["ps",150]]);
+const GOSPELS_WISDOM_PLAN = buildChapterSchedule([["mat",28],["prov",31],["mar",16],["ps",75],["luc",24],["ps",75],["ioan",21],["mat",28],["prov",31],["ps",40]]);
+
+const DAILY_VERSES = [
+  ["“In the beginning God created the heavens and the earth.” — Genesis 1:1","„La început, Dumnezeu a făcut cerurile și pământul.” — Geneza 1:1"],
+  ["“Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.” — Joshua 1:9","„Întărește-te și îmbărbătează-te! Nu te înspăimânta și nu te îngrozi, căci Domnul Dumnezeul tău este cu tine.” — Iosua 1:9"],
+  ["“The Lord is my shepherd, I lack nothing.” — Psalm 23:1","„Domnul este Păstorul meu: nu voi duce lipsă de nimic.” — Psalmii 23:1"],
+  ["“The Lord is my light and my salvation—whom shall I fear?” — Psalm 27:1","„Domnul este lumina și mântuirea mea: de cine să mă tem?” — Psalmii 27:1"],
+  ["“Taste and see that the Lord is good; blessed is the one who takes refuge in him.” — Psalm 34:8","„Gustați și vedeți ce bun este Domnul! Ferice de omul care se încrede în El!” — Psalmii 34:8"],
+  ["“Take delight in the Lord, and he will give you the desires of your heart.” — Psalm 37:4","„Domnul să-ți fie desfătarea, și El îți va da tot ce-ți dorește inima.” — Psalmii 37:4"],
+  ["“God is our refuge and strength, an ever-present help in trouble.” — Psalm 46:1","„Dumnezeu este adăpostul și sprijinul nostru, un ajutor care nu lipsește niciodată.” — Psalmii 46:1"],
+  ["“Create in me a pure heart, O God, and renew a steadfast spirit within me.” — Psalm 51:10","„Zidește în mine o inimă curată, Dumnezeule, pune în mine un duh nou și statornic!” — Psalmii 51:10"],
+  ["“When I am afraid, I put my trust in you.” — Psalm 56:3","„Când mă tem, mă încred în Tine.” — Psalmii 56:3"],
+  ["“This is the day the Lord has made; let us rejoice and be glad in it.” — Psalm 118:24","„Aceasta este ziua pe care a făcut-o Domnul: să ne bucurăm și să ne veselim în ea!” — Psalmii 118:24"],
+  ["“I have hidden your word in my heart that I might not sin against you.” — Psalm 119:11","„Strâng Cuvântul Tău în inima mea, ca să nu păcătuiesc împotriva Ta!” — Psalmii 119:11"],
+  ["“Your word is a lamp for my feet, a light on my path.” — Psalm 119:105","„Cuvântul Tău este o candelă pentru picioarele mele și o lumină pe cărarea mea.” — Psalmii 119:105"],
+  ["“My help comes from the Lord, the Maker of heaven and earth.” — Psalm 121:2","„Ajutorul îmi vine de la Domnul, care a făcut cerurile și pământul.” — Psalmii 121:2"],
+  ["“I praise you because I am fearfully and wonderfully made.” — Psalm 139:14","„Te laud că sunt o făptură așa de minunată!” — Psalmii 139:14"],
+  ["“Trust in the Lord with all your heart and lean not on your own understanding.” — Proverbs 3:5","„Încrede-te în Domnul din toată inima ta și nu te bizui pe înțelepciunea ta!” — Proverbele 3:5"],
+  ["“Above all else, guard your heart, for everything you do flows from it.” — Proverbs 4:23","„Păzește-ți inima mai mult decât orice, căci din ea ies izvoarele vieții.” — Proverbele 4:23"],
+  ["“Commit to the Lord whatever you do, and he will establish your plans.” — Proverbs 16:3","„Încredințează-ți lucrările în mâna Domnului, și îți vor izbuti planurile.” — Proverbele 16:3"],
+  ["“You will keep in perfect peace those whose minds are steadfast, because they trust in you.” — Isaiah 26:3","„Celui cu inima tare, Tu îi chezășluiești pacea; da, pacea, căci se încrede în Tine.” — Isaia 26:3"],
+  ["“Those who hope in the Lord will renew their strength. They will soar on wings like eagles.” — Isaiah 40:31","„Cei ce se încred în Domnul își înnoiesc puterea; ei zboară ca vulturii.” — Isaia 40:31"],
+  ["“So do not fear, for I am with you; do not be dismayed, for I am your God.” — Isaiah 41:10","„Nu te teme, căci Eu sunt cu tine; nu te uita cu îngrijorare, căci Eu sunt Dumnezeul tău!” — Isaia 41:10"],
+  ["“When you pass through the waters, I will be with you.” — Isaiah 43:2","„Dacă vei trece prin ape, Eu voi fi cu tine.” — Isaia 43:2"],
+  ["“For I know the plans I have for you, declares the Lord, plans to prosper you and give you hope.” — Jeremiah 29:11","„Căci Eu știu gândurile pe care le am cu privire la voi, zice Domnul: gânduri de pace și să vă dau un viitor și o nădejde.” — Ieremia 29:11"],
+  ["“Because of the Lord’s great love we are not consumed; his compassions never fail. They are new every morning.” — Lamentations 3:22-23","„Bunătățile Domnului nu s-au sfârșit; îndurările Lui nu sunt la capăt, ci se înnoiesc în fiecare dimineață!” — Plângerile 3:22-23"],
+  ["“Walk humbly with your God.” — Micah 6:8","„Să umbli smerit cu Dumnezeul tău.” — Mica 6:8"],
+  ["“Let your light shine before others, that they may see your good deeds and glorify your Father in heaven.” — Matthew 5:16","„Tot așa să lumineze și lumina voastră înaintea oamenilor, ca să slăvească pe Tatăl vostru care este în ceruri.” — Matei 5:16"],
+  ["“But seek first his kingdom and his righteousness, and all these things will be given to you as well.” — Matthew 6:33","„Căutați mai întâi Împărăția lui Dumnezeu și neprihănirea Lui, și toate aceste lucruri vi se vor da pe deasupra.” — Matei 6:33"],
+  ["“Ask and it will be given to you; seek and you will find.” — Matthew 7:7","„Cereți, și vi se va da; căutați, și veți găsi.” — Matei 7:7"],
+  ["“Come to me, all you who are weary and burdened, and I will give you rest.” — Matthew 11:28","„Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.” — Matei 11:28"],
+  ["“Surely I am with you always, to the very end of the age.” — Matthew 28:20","„Iată că Eu sunt cu voi în toate zilele, până la sfârșitul veacului.” — Matei 28:20"],
+  ["“For God so loved the world that he gave his one and only Son.” — John 3:16","„Fiindcă atât de mult a iubit Dumnezeu lumea, că a dat pe singurul Lui Fiu.” — Ioan 3:16"],
+  ["“I am the light of the world. Whoever follows me will never walk in darkness.” — John 8:12","„Eu sunt Lumina lumii; cine Mă urmează pe Mine nu va umbla în întuneric.” — Ioan 8:12"],
+  ["“I am the way and the truth and the life.” — John 14:6","„Eu sunt Calea, Adevărul și Viața.” — Ioan 14:6"],
+  ["“I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit.” — John 15:5","„Eu sunt Vița, voi sunteți mlădițele. Cine rămâne în Mine aduce multă roadă.” — Ioan 15:5"],
+  ["“In this world you will have trouble. But take heart! I have overcome the world.” — John 16:33","„Îndrăzniți, Eu am biruit lumea.” — Ioan 16:33"],
+  ["“And we know that in all things God works for the good of those who love him.” — Romans 8:28","„Toate lucrurile lucrează împreună spre binele celor ce iubesc pe Dumnezeu.” — Romani 8:28"],
+  ["“If God is for us, who can be against us?” — Romans 8:31","„Dacă Dumnezeu este pentru noi, cine va fi împotriva noastră?” — Romani 8:31"],
+  ["“Faith comes from hearing the message, and the message is heard through the word about Christ.” — Romans 10:17","„Credința vine în urma auzirii; iar auzirea vine prin Cuvântul lui Hristos.” — Romani 10:17"],
+  ["“Do everything in love.” — 1 Corinthians 16:14","„Tot ce faceți să fie făcut cu dragoste!” — 1 Corinteni 16:14"],
+  ["“For we live by faith, not by sight.” — 2 Corinthians 5:7","„Căci umblăm prin credință, nu prin vedere.” — 2 Corinteni 5:7"],
+  ["“My grace is sufficient for you, for my power is made perfect in weakness.” — 2 Corinthians 12:9","„Harul Meu îți este de ajuns; căci puterea Mea în slăbiciune este făcută desăvârșită.” — 2 Corinteni 12:9"],
+  ["“But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness.” — Galatians 5:22","„Roada Duhului, dimpotrivă, este: dragostea, bucuria, pacea, îndelunga răbdare, bunătatea, facerea de bine, credincioșia.” — Galateni 5:22"],
+  ["“For it is by grace you have been saved, through faith—this is not from yourselves, it is the gift of God.” — Ephesians 2:8","„Căci prin har ați fost mântuiți, prin credință. Și aceasta nu vine de la voi; ci este darul lui Dumnezeu.” — Efeseni 2:8"],
+  ["“Do not be anxious about anything, but in every situation, by prayer and petition, present your requests to God.” — Philippians 4:6","„Nu vă îngrijorați de nimic; ci, în orice lucru, aduceți cererile voastre la cunoștința lui Dumnezeu, prin rugăciuni.” — Filipeni 4:6"],
+  ["“I can do all this through him who gives me strength.” — Philippians 4:13","„Pot totul în Hristos, care mă întărește.” — Filipeni 4:13"],
+  ["“Whatever you do, work at it with all your heart, as working for the Lord.” — Colossians 3:23","„Orice faceți, să faceți din toată inima, ca pentru Domnul.” — Coloseni 3:23"],
+  ["“Rejoice always, pray continually, give thanks in all circumstances.” — 1 Thessalonians 5:16-18","„Bucurați-vă întotdeauna. Rugați-vă neîncetat. Mulțumiți lui Dumnezeu pentru toate lucrurile.” — 1 Tesaloniceni 5:16-18"],
+  ["“For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline.” — 2 Timothy 1:7","„Căci Dumnezeu nu ne-a dat un duh de frică, ci de putere, de dragoste și de chibzuință.” — 2 Timotei 1:7"],
+  ["“All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness.” — 2 Timothy 3:16","„Toată Scriptura este insuflată de Dumnezeu și de folos ca să învețe, să mustre, să îndrepte.” — 2 Timotei 3:16"],
+  ["“For the word of God is alive and active.” — Hebrews 4:12","„Căci Cuvântul lui Dumnezeu este viu și lucrător.” — Evrei 4:12"],
+  ["“Now faith is confidence in what we hope for and assurance about what we do not see.” — Hebrews 11:1","„Și credința este o încredere neclintită în lucrurile nădăjduite, o puternică încredințare despre lucrurile care nu se văd.” — Evrei 11:1"],
+  ["“If any of you lacks wisdom, you should ask God, who gives generously to all.” — James 1:5","„Dacă vreunuia dintre voi îi lipsește înțelepciunea, s-o ceară de la Dumnezeu, care dă tuturor cu mână largă.” — Iacov 1:5"],
+  ["“Cast all your anxiety on him because he cares for you.” — 1 Peter 5:7","„Aruncați asupra Lui toate îngrijorările voastre, căci El însuși îngrijește de voi.” — 1 Petru 5:7"],
+  ["“We love because he first loved us.” — 1 John 4:19","„Noi Îl iubim, pentru că El ne-a iubit întâi.” — 1 Ioan 4:19"],
+  ["“Here I am! I stand at the door and knock.” — Revelation 3:20","„Iată, Eu stau la ușă și bat.” — Apocalipsa 3:20"],
+  ["“He will wipe every tear from their eyes.” — Revelation 21:4","„El va șterge orice lacrimă din ochii lor.” — Apocalipsa 21:4"]
+];
+
+const THEMES=[
+  {id:"honey",dot:"#D97706",meta:"#FAF7F2",en:"Honey",ro:"Miere"},
+  {id:"sage",dot:"#16A34A",meta:"#F3F7F4",en:"Sage",ro:"Salvie"},
+  {id:"ocean",dot:"#0284C7",meta:"#F2F7FB",en:"Ocean",ro:"Ocean"},
+  {id:"plum",dot:"#9333EA",meta:"#F8F5FA",en:"Plum",ro:"Prună"},
+  {id:"rose",dot:"#E11D48",meta:"#FDF5F5",en:"Rose",ro:"Trandafir"},
+  {id:"dark",dot:"#27272A",meta:"#141417",en:"Night",ro:"Noapte"}
+];
+
+const PETS={
+  lamb:{
+    en:"Pip the Lamb",ro:"Pip Mielușelul",
+    svg:`<svg viewBox="0 0 64 64" width="54" height="54"><circle cx="32" cy="34" r="20" fill="#FFF" stroke="#D6D3D1" stroke-width="2"/><circle cx="18" cy="24" r="8" fill="#FFF" stroke="#D6D3D1" stroke-width="1.5"/><circle cx="46" cy="24" r="8" fill="#FFF" stroke="#D6D3D1" stroke-width="1.5"/><circle cx="32" cy="18" r="10" fill="#FFF" stroke="#D6D3D1" stroke-width="1.5"/><ellipse cx="14" cy="30" rx="6" ry="3.5" fill="#FDE68A" transform="rotate(-20 14 30)"/><ellipse cx="50" cy="30" rx="6" ry="3.5" fill="#FDE68A" transform="rotate(20 50 30)"/><circle cx="32" cy="35" r="12" fill="#FEF3C7"/><circle cx="27" cy="33" r="2" fill="#292524"/><circle cx="37" cy="33" r="2" fill="#292524"/><path d="M29 39 Q32 42 35 39" fill="none" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="37" r="2" fill="#FCA5A5" opacity=".7"/><circle cx="40" cy="37" r="2" fill="#FCA5A5" opacity=".7"/></svg>`,
+    idleEn:["Baa! Ready for today's verses? Tap below when you finish!","The Shepherd's voice is sweet—let's read a little today!","Tap me anytime for a gentle cheer! 🌿"],
+    idleRo:["Bee! Ești gata pentru pasajul de azi? Apasă butonul când termini!","Glasul Păstorului e blând—hai să citim puțin azi!","Apasă pe mine oricând pentru o încurajare! 🌿"],
+    doneEn:["Yay!! You did it! Today's reading is complete! 🎉","So proud of you! See you again tomorrow! 🌟"],
+    doneRo:["Uraaa!! Ai reușit! Lectura de azi e gata! 🎉","Sunt tare mândru de tine! Ne vedem mâine! 🌟"]
+  },
+  dove:{
+    en:"Olive the Dove",ro:"Olive Porumbița",
+    svg:`<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="32" cy="36" rx="18" ry="15" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/><circle cx="32" cy="22" r="11" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="2"/><path d="M14 32 Q6 24 14 20 Q20 26 22 33 Z" fill="#BAE6FD"/><path d="M50 32 Q58 24 50 20 Q44 26 42 33 Z" fill="#BAE6FD"/><circle cx="28" cy="21" r="1.9" fill="#0C4A6E"/><circle cx="36" cy="21" r="1.9" fill="#0C4A6E"/><polygon points="32,24 29,27 35,27" fill="#F59E0B"/><path d="M35 26 Q42 29 45 23" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/></svg>`,
+    idleEn:["Peace be with you! Let's soar through God's Word today.","A few peaceful minutes of Scripture brings bright joy! 🕊️","Tap me if you need a tiny smile!"],
+    idleRo:["Pace ție! Să zburăm împreună prin Cuvântul lui Dumnezeu.","Câteva minute de liniște cu Biblia aduc bucurie! 🕊️","Apasă pe mine pentru un zâmbet!"],
+    doneEn:["Hooray! Peace and joy fill your heart today! 🕊️✨","Wonderful reading! Your wings of faith are growing!"],
+    doneRo:["Bravo! Pacea și bucuria să-ți umple inima azi! 🕊️✨","Minunat! Aripile credinței tale cresc zi de zi!"]
+  },
+  fox:{
+    en:"Sunny the Fox",ro:"Sunny Vulpița",
+    svg:`<svg viewBox="0 0 64 64" width="54" height="54"><polygon points="16,28 14,10 28,20" fill="#EA580C"/><polygon points="48,28 50,10 36,20" fill="#EA580C"/><circle cx="32" cy="34" r="18" fill="#F97316"/><path d="M16 36 Q32 52 48 36 Q42 48 32 48 Q22 48 16 36 Z" fill="#FFF7ED"/><circle cx="25" cy="31" r="2.2" fill="#292524"/><circle cx="39" cy="31" r="2.2" fill="#292524"/><circle cx="32" cy="38" r="2.6" fill="#292524"/><path d="M29 42 Q32 45 35 42" fill="none" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    idleEn:["Hey friend! Let's keep your reading streak glowing! 🔥","Quick tip: you can pick any reading plan in Settings!","Tap me for a happy fox bounce! 🦊"],
+    idleRo:["Salutare, prietene! Să păstrăm seria aprinsă azi! 🔥","Sfat: poți schimba planul de citire în Setări!","Apasă pe mine pentru o săritură veselă! 🦊"],
+    doneEn:["Woohoo! Awesome job finishing today's chapters! 🦊🎉","High-paw! Another green square on your calendar!"],
+    doneRo:["Uhuu! Grozavă treabă că ai citit azi! 🦊🎉","Bate lăbuța! Încă un pătrat verde în calendar!"]
+  },
+  owl:{
+    en:"Hoot the Owl",ro:"Hoot Bufnița",
+    svg:`<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="32" cy="35" rx="19" ry="20" fill="#92400E"/><polygon points="16,20 14,10 24,16" fill="#78350F"/><polygon points="48,20 50,10 40,16" fill="#78350F"/><circle cx="24" cy="29" r="7" fill="#FEF3C7"/><circle cx="40" cy="29" r="7" fill="#FEF3C7"/><circle cx="24" cy="29" r="3" fill="#292524"/><circle cx="40" cy="29" r="3" fill="#292524"/><polygon points="32,33 29,38 35,38" fill="#F59E0B"/><ellipse cx="32" cy="46" rx="10" ry="7" fill="#FDE68A"/></svg>`,
+    idleEn:["Hoo-hoo! Seeking wisdom in Scripture today? 🦉","Remember: you can multi-select days in the Calendar tab!","Tap me anytime for a wise cheer!"],
+    idleRo:["Hu-hu! Căutăm înțelepciunea din Scriptură azi? 🦉","Nu uita: poți selecta mai multe zile odată în Calendar!","Apasă pe mine pentru un salut înțelept!"],
+    doneEn:["Wise choice! God's Word lights up your day! 🦉✨","Splendid reading! Your wisdom grows with every chapter!"],
+    doneRo:["Înțeleaptă alegere! Cuvântul îți luminează ziua! 🦉✨","Minunat! Înțelepciunea ta crește cu fiecare capitol!"]
+  }
+};
 
 const I18N={
   en:{
-    appTitle:"Bible Reading Plan",daysCompleted:n=>`${n} / 365 Days Completed`,yearPlan:y=>`${y} Church Plan`,
+    appTitle:"Bible Reading Plan",daysCompleted:n=>`${n} / 365 Days Completed`,yearPlan:y=>`${y} Reading Tracker`,
     streak:n=>`🔥 ${n}-Day Streak`,todayBadge:"☀️ Today's Reading",todayDoneBadge:"✅ Completed Today",
-    assignedScripture:"Assigned Scripture",encouragePending:"“Your word is a lamp for my feet, a light on my path.” — Psalm 119:105",
-    encourageDone:"Well done! Take a moment to reflect on God's Word today.",markToday:"Mark Today as Read",
-    todayCompletedBtn:"Today's Reading Complete!",undo:"Undo check-off",notifBannerTitle:"Enable Daily Reminders",
-    notifBannerDesc:"Get gentle reminders until today's Bible reading is checked off.",allow:"Allow",remTitle:"🔔 Reminders",
-    remOff:"Reminders are paused",remOnDesc:(t,m)=>`Starts at ${t} • Repeats every ${m>=60?(m/60)+' hr':m+' min'} until read`,
+    assignedScripture:"Assigned Reading",freeTitle:"Your Choice Today",freePlaceholder:"Optional: what did you read? (e.g. John 3)",
+    markToday:"Mark Today as Read",todayCompletedBtn:"Today's Reading Complete!",undo:"Undo check-off",
+    notifBannerTitle:"Enable Daily Reminders",notifBannerDesc:"Get reminders until today's reading is checked off.",allow:"Allow",
+    remTitle:"🔔 Reminders",remOff:"Reminders are paused",remOnDesc:(t,m)=>`Starts at ${t} • Every ${m>=60?(m/60)+' hr':m+' min'} until read`,
     settings:"Settings",navToday:"Today",navCalendar:"Calendar",navAwards:"Awards",navSettings:"Settings",
     calTitle:"Reading Calendar",month:"Month",year:"Year",currentYearTag:"This Year",pastYearTag:"Past Year",futureYearTag:"Upcoming",
     multiSelectBtn:"Multi-Select",multiSelectedCount:n=>`${n} ${n===1?"day":"days"} selected`,clear:"Clear",
-    chipMonth:"+ This Month",chipToToday:"+ Jan 1 → Today",chipRange:"📅 Date Range",rangeTitle:"Select from date to date:",apply:"Select",
-    multiHintMonth:"Tap days below to select multiple days at once.",multiHintYear:"Tap any month below to select the whole month.",
+    chipMonth:"+ This Month",chipToToday:"+ Jan 1 → Today",chipRange:"📅 Date Range",rangeTitle:"From date to date:",apply:"Select",
+    multiHintMonth:"Tap days below to select multiple days at once.",multiHintYear:"Tap any month to select the whole month.",
     bulkMarkRead:n=>`✓ Mark Read (${n})`,bulkMarkUnread:n=>`✕ Mark Unread (${n})`,bulkSavedTitle:"Updated!",
     bulkSavedSub:(n,a)=>a?`${n} ${n===1?"day":"days"} marked as read!`:`${n} ${n===1?"day":"days"} marked as unread.`,
     weekdays:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
     months:["January","February","March","April","May","June","July","August","September","October","November","December"],
     legDone:"Completed",legToday:"Today",legPast:"Unread Past",leapDayReading:"Leap Day Reflection & Catch-Up",
     markDayRead:"Mark This Day as Read",dayCompletedBtn:"Completed (Tap to Undo)",celebTitle:"Great job! Today's reading is complete!",
-    celebSub:r=>`You finished ${r}. Keep going—your progress has been saved!`,continueBtn:"Continue",
+    celebSub:r=>`You finished ${r}. Keep going—your progress is saved!`,continueBtn:"Continue",
     statDays:"Days Read",statStreak:"Current Streak",statBest:"Best Streak",certTitle:"End-of-Year Bible Award",
-    certSubUnlocked:y=>`Certificate of Completion • ${y} Church Reading Plan`,
-    certSubLocked:"Complete all 365 days to unlock your official digital trophy & certificate!",
+    certSubUnlocked:y=>`Certificate of Completion • ${y} Bible Plan`,certSubLocked:"Complete all 365 days to unlock your official digital trophy & certificate!",
     certStatusUnlocked:"🎉 All 365 Days Completed!",certStatusLocked:r=>`🔒 ${r} days remaining to unlock`,
-    shareAward:"Share / Save Award",shareAwardLocked:"Preview Certificate",badgesTitle:"Milestone Badges",
-    historyTitle:"Saved Years Archive",setProfile:"Personalization",setLangLbl:"Language / Limba",setLangHint:"Switch English & Romanian",
+    shareAward:"Share / Save Award",shareAwardLocked:"Preview Certificate",badgesTitle:"Milestone Badges",historyTitle:"Saved Years Archive",
+    setStyleTitle:"Appearance & Buddy",setThemeLbl:"Colour Theme",setPetLbl:"Choose Your Little Guide",
+    setPlanTitle:"Reading Plan Style",setPlanModeLbl:"Choose Your Plan",setPlanModeHint:"Switch anytime without losing check-offs",
+    plans:{church:"Church 1-Year Plan",ntps:"NT & Psalms (1 Year)",gospels:"Gospels & Wisdom",free:"Free Reading (Any Verse)"},
+    setProfile:"Personalization",setLangLbl:"Language / Limba",setLangHint:"Switch English & Romanian",
     setNameLbl:"Your Name (for Award)",setNameHint:"Shown on your certificate",
-    setKeepHistLbl:"Keep Past Years Saved",setKeepHistHint:"Optional: keep 2026, 2027... history when a new year starts",
-    setRemTitle:"Persistent Reminders",setRemEnableLbl:"Daily Nag Reminders",setRemEnableHint:"Repeats while app is open until checked off",
+    setKeepHistLbl:"Keep Past Years Saved",setKeepHistHint:"Optional: keep 2026, 2027... when a new year begins",
+    setRemTitle:"Persistent Reminders",setRemEnableLbl:"Daily Nag Reminders",setRemEnableHint:"Repeats while app is open until ticked",
     setRemTimeLbl:"Daily Start Time",setRemTimeHint:"First reminder of the day",setRemIntLbl:"Repeat Interval",
-    setRemIntHint:"Repeats until today's box is ticked",btnPerm:"🔔 Allow Notifications",btnTest:"Test Alert",
-    permGranted:"Notification permission: Granted ✅",permDenied:"Notification permission: Blocked in browser ⚠️",
-    permDefault:"Notification permission: Not requested yet",permUnsupported:"Browser notifications unavailable — use the .ics Calendar Alarm below!",
+    setRemIntHint:"Repeats until today is ticked",btnPerm:"🔔 Allow Notifications",btnTest:"Test Alert",
+    permGranted:"Notification permission: Granted ✅",permDenied:"Notification permission: Blocked ⚠️",
+    permDefault:"Notification permission: Not requested yet",permUnsupported:"Browser notifications unavailable — use .ics Alarm below!",
     setIcsTitle:"Phone Calendar Alarm (.ics)",setIcsDesc:y=>`Download all 365 readings for ${y} with daily phone alarms at your chosen time—works even when closed!`,
     btnIcs:y=>`Download ${y} Calendar Alarm (.ics)`,setAppTitle:"App & Data",
     btnInstallGuide:"📲 How to Add to iPhone / Samsung Home Screen",btnExport:"💾 Backup All Years (JSON)",
     btnImport:"📂 Restore Backup (JSON)",btnResetYear:y=>`🧹 Clear Only ${y} Progress`,btnReset:"🗑️ Reset All Years",
-    resetYearConfirm:y=>`Clear reading progress for ${y} only?`,resetConfirm:"Erase ALL years' reading progress? This cannot be undone.",
+    resetYearConfirm:y=>`Clear reading progress for ${y} only?`,resetConfirm:"Erase ALL years' progress? This cannot be undone.",
     nagMessage:r=>`Don't forget! Today's Bible reading is: ${r}`,nagBtn:"Mark Read",
     instTitle:"Add to Phone Home Screen",instIntro:"Save this web app to your home screen so it opens like a real app:",
     instIosTitle:"🍎 iPhone / iPad (Safari):",instIosSteps:["Open in <strong>Safari</strong>.","Tap <strong>Share</strong> (square with up arrow).","Tap <strong>Add to Home Screen</strong>.","Tap <strong>Add</strong>."],
@@ -500,17 +648,16 @@ const I18N={
     ]
   },
   ro:{
-    appTitle:"Planul de citire a Bibliei",daysCompleted:n=>`${n} / 365 Zile Completate`,yearPlan:y=>`Planul Bisericii ${y}`,
+    appTitle:"Planul de citire a Bibliei",daysCompleted:n=>`${n} / 365 Zile Completate`,yearPlan:y=>`Progres ${y}`,
     streak:n=>`🔥 Serie de ${n} zile`,todayBadge:"☀️ Lectura de Azi",todayDoneBadge:"✅ Completat Azi",
-    assignedScripture:"Pasajul de citit",encouragePending:"„Cuvântul Tău este o candelă pentru picioarele mele și o lumină pe cărarea mea.” — Psalmii 119:105",
-    encourageDone:"Felicitări! Meditează astăzi la Cuvântul lui Dumnezeu.",markToday:"Marchează Azi ca Citit",
-    todayCompletedBtn:"Lectura de azi este completă!",undo:"Anulează bifarea",notifBannerTitle:"Activează Mementourile Zilnice",
-    notifBannerDesc:"Primește notificări până când lectura biblică de azi este bifată.",allow:"Permite",remTitle:"🔔 Mementouri",
-    remOff:"Mementourile sunt oprite",remOnDesc:(t,m)=>`Începe la ${t} • Se repetă la ${m>=60?(m/60)+' ore':m+' min'} până la citire`,
+    assignedScripture:"Pasajul de citit",freeTitle:"Lectură Liberă Azi",freePlaceholder:"Opțional: ce ai citit azi? (ex. Ioan 3)",
+    markToday:"Marchează Azi ca Citit",todayCompletedBtn:"Lectura de azi este completă!",undo:"Anulează bifarea",
+    notifBannerTitle:"Activează Mementourile Zilnice",notifBannerDesc:"Primește notificări până bifezi lectura de azi.",allow:"Permite",
+    remTitle:"🔔 Mementouri",remOff:"Mementourile sunt oprite",remOnDesc:(t,m)=>`De la ${t} • La fiecare ${m>=60?(m/60)+' ore':m+' min'} până citești`,
     settings:"Setări",navToday:"Azi",navCalendar:"Calendar",navAwards:"Trofee",navSettings:"Setări",
     calTitle:"Calendar de Citire",month:"Lună",year:"An",currentYearTag:"Anul curent",pastYearTag:"An trecut",futureYearTag:"Viitor",
     multiSelectBtn:"Selectare",multiSelectedCount:n=>`${n} ${n===1?"zi selectată":"zile selectate"}`,clear:"Șterge",
-    chipMonth:"+ Toată luna",chipToToday:"+ 1 Ian → Azi",chipRange:"📅 Interval",rangeTitle:"Alege intervalul:",apply:"Selectează",
+    chipMonth:"+ Toată luna",chipToToday:"+ 1 Ian → Azi",chipRange:"📅 Interval",rangeTitle:"De la data până la:",apply:"Selectează",
     multiHintMonth:"Apasă pe zilele de mai jos pentru a selecta mai multe odată.",multiHintYear:"Apasă pe orice lună pentru a o selecta.",
     bulkMarkRead:n=>`✓ Citite (${n})`,bulkMarkUnread:n=>`✕ Necitite (${n})`,bulkSavedTitle:"Actualizat!",
     bulkSavedSub:(n,a)=>a?`${n} ${n===1?"zi marcată":"zile marcate"} ca citite!`:`${n} ${n===1?"zi marcată":"zile marcate"} ca necitite.`,
@@ -520,17 +667,19 @@ const I18N={
     markDayRead:"Marchează Ziua ca Citită",dayCompletedBtn:"Completat (Apasă pt. anulare)",celebTitle:"Felicitări! Lectura de azi este completă!",
     celebSub:r=>`Ai terminat ${r}. Progresul a fost salvat!`,continueBtn:"Continuă",
     statDays:"Zile Citite",statStreak:"Serie Curentă",statBest:"Cea mai bună serie",certTitle:"Premiul de Sfârșit de An",
-    certSubUnlocked:y=>`Certificat de Absolvire • Planul Biblic ${y}`,
-    certSubLocked:"Completează toate cele 365 de zile pentru a debloca trofeul și diploma!",
+    certSubUnlocked:y=>`Certificat de Absolvire • Planul Biblic ${y}`,certSubLocked:"Completează toate cele 365 de zile pentru a debloca trofeul și diploma!",
     certStatusUnlocked:"🎉 Toate cele 365 de zile completate!",certStatusLocked:r=>`🔒 Mai sunt ${r} zile până la deblocare`,
-    shareAward:"Distribuie / Salvează Premiul",shareAwardLocked:"Previzualizează Certificatul",badgesTitle:"Insigne și Etape",
-    historyTitle:"Arhiva Anilor Salvați",setProfile:"Personalizare",setLangLbl:"Limbă / Language",setLangHint:"Română / Engleză",
+    shareAward:"Distribuie / Salvează Premiul",shareAwardLocked:"Previzualizează Certificatul",badgesTitle:"Insigne și Etape",historyTitle:"Arhiva Anilor Salvați",
+    setStyleTitle:"Culori și Companion",setThemeLbl:"Tema de Culoare",setPetLbl:"Alege-ți Micuțul Ghid",
+    setPlanTitle:"Stilul Planului de Citire",setPlanModeLbl:"Alege Planul",setPlanModeHint:"Schimbă oricând fără a pierde zilele bifate",
+    plans:{church:"Planul Bisericii (1 An)",ntps:"Noul Testament & Psalmi",gospels:"Evanghelii & Înțelepciune",free:"Citire Liberă (Orice Pasaj)"},
+    setProfile:"Personalizare",setLangLbl:"Limbă / Language",setLangHint:"Română / Engleză",
     setNameLbl:"Numele Tău (Diplomă)",setNameHint:"Va apărea pe certificatul final",
     setKeepHistLbl:"Păstrează Anii Trecuți",setKeepHistHint:"Opțional: salvează 2026, 2027... când începe un an nou",
     setRemTitle:"Mementouri Persistente",setRemEnableLbl:"Mementouri Repetate",setRemEnableHint:"Se repetă cât timp aplicația e deschisă",
     setRemTimeLbl:"Ora de Început",setRemTimeHint:"Primul memento al zilei",setRemIntLbl:"Interval",
     setRemIntHint:"Se repetă până bifezi ziua",btnPerm:"🔔 Permite Notificări",btnTest:"Testează",
-    permGranted:"Permisiune notificări: Acordată ✅",permDenied:"Permisiune notificări: Blocată din browser ⚠️",
+    permGranted:"Permisiune notificări: Acordată ✅",permDenied:"Permisiune notificări: Blocată ⚠️",
     permDefault:"Permisiune notificări: Nesolicitată încă",permUnsupported:"Notificările browserului lipsesc — folosește alarma .ics!",
     setIcsTitle:"Alarmă Calendar Telefon (.ics)",setIcsDesc:y=>`Descarcă toate cele 365 de lecturi pentru ${y} cu alarmă zilnică pe telefon—merge și cu aplicația închisă!`,
     btnIcs:y=>`Descarcă Alarma ${y} (.ics)`,setAppTitle:"Aplicație și Date",
@@ -551,19 +700,20 @@ const I18N={
   }
 };
 
-const KEY_YEARS="churchBiblePlan_years_v2", KEY_LEGACY="churchBiblePlan_completedDays_v1", KEY_SET="churchBiblePlan_settings_v1";
+const KEY_YEARS="churchBiblePlan_years_v2", KEY_LEGACY="churchBiblePlan_completedDays_v1", KEY_SET="churchBiblePlan_settings_v1", KEY_NOTES="churchBiblePlan_freeNotes_v1";
 const realNow=()=>new Date(), realYear=()=>realNow().getFullYear();
 
 let state={
-  byYear:{},
-  settings:{lang:"en",userName:"",keepHistory:true,remindersEnabled:true,reminderStartTime:"08:00",reminderIntervalMinutes:120,lastReminderDate:"",lastReminderTimestamp:0,notifPromptDismissed:false},
+  byYear:{}, freeNotes:{},
+  settings:{lang:"en",userName:"",theme:"honey",pet:"lamb",planMode:"church",keepHistory:true,remindersEnabled:true,reminderStartTime:"08:00",reminderIntervalMinutes:120,lastReminderDate:"",lastReminderTimestamp:0,notifPromptDismissed:false},
   viewYear:realYear(), calMonth:realNow().getMonth(), calMode:"month",
-  multiSelectMode:false, selectedKeys:{}, showRangeBox:false, selectedModalKey:null
+  multiSelectMode:false, selectedKeys:{}, showRangeBox:false, selectedModalKey:null, petMsgIdx:0
 };
 
 function loadState(){
   try{const s=localStorage.getItem(KEY_SET);if(s)state.settings={...state.settings,...JSON.parse(s)};}catch(e){}
   try{const y=localStorage.getItem(KEY_YEARS);if(y)state.byYear=JSON.parse(y)||{};}catch(e){}
+  try{const n=localStorage.getItem(KEY_NOTES);if(n)state.freeNotes=JSON.parse(n)||{};}catch(e){}
   try{
     const leg=localStorage.getItem(KEY_LEGACY);
     if(leg && Object.keys(state.byYear).length===0){
@@ -577,40 +727,67 @@ function loadState(){
     saveYears();
   }
 }
-function saveYears(){ localStorage.setItem(KEY_YEARS,JSON.stringify(state.byYear)); }
-function saveSettings(){ localStorage.setItem(KEY_SET,JSON.stringify(state.settings)); }
-function getYearMap(yr){ return state.byYear[String(yr)]||{}; }
-function setYearDay(yr,key,val){
-  const ys=String(yr); if(!state.byYear[ys]) state.byYear[ys]={};
-  if(val) state.byYear[ys][key]=true; else delete state.byYear[ys][key];
-  saveYears();
-}
+function saveYears(){localStorage.setItem(KEY_YEARS,JSON.stringify(state.byYear));}
+function saveSettings(){localStorage.setItem(KEY_SET,JSON.stringify(state.settings));}
+function saveNotes(){localStorage.setItem(KEY_NOTES,JSON.stringify(state.freeNotes));}
+function getYearMap(yr){return state.byYear[String(yr)]||{};}
+function setYearDay(yr,key,val){const ys=String(yr);if(!state.byYear[ys])state.byYear[ys]={};if(val)state.byYear[ys][key]=true;else delete state.byYear[ys][key];saveYears();}
 
 const pad2=n=>String(n).padStart(2,"0");
 const getDateKey=(m,d)=>`${pad2(m+1)}-${pad2(d)}`;
 const getTodayPlanKey=()=>{const d=realNow();return getDateKey(d.getMonth(),d.getDate());};
-function formatReading(m,d,lang){
+const ALL_365_KEYS=(()=>{const k=[];for(let m=0;m<12;m++)for(let d=1;d<=PLAN[m].length;d++)k.push(getDateKey(m,d));return k;})();
+
+function getDayOfYearIndex(m,d){
+  if(m===1 && d===29) return 58;
+  return ALL_365_KEYS.indexOf(getDateKey(m,d));
+}
+
+function getDailyBibleVerse(lang){
+  const now=realNow(), idx=Math.max(0,getDayOfYearIndex(now.getMonth(),now.getDate()));
+  const pick=(idx + now.getFullYear()*17) % DAILY_VERSES.length;
+  return DAILY_VERSES[pick][lang==="ro"?1:0];
+}
+
+function formatReading(m,d,lang,yr){
   if(m===1 && d===29) return I18N[lang].leapDayReading;
+  const mode=state.settings.planMode || "church";
+  if(mode==="free"){
+    const noteKey=`${yr||realYear()}-${getDateKey(m,d)}`;
+    return state.freeNotes[noteKey] || I18N[lang].freeTitle;
+  }
+  if(mode==="ntps" || mode==="gospels"){
+    const idx=getDayOfYearIndex(m,d), arr=mode==="ntps"?NT_PS_PLAN[idx]:GOSPELS_WISDOM_PLAN[idx];
+    return arr.map(([b,ch])=>`${BOOKS[b][lang]} ${ch}`).join(", ");
+  }
   const arr=PLAN[m]; if(!arr||d<1||d>arr.length) return "";
   return arr[d-1].map(([b,ch])=>`${BOOKS[b][lang]} ${ch}`).join(", ");
 }
+
 function getShortReading(m,d,lang){
   if(m===1 && d===29) return "★";
-  const arr=PLAN[m]; if(!arr||!arr[d-1]) return "";
-  const [b,ch]=arr[d-1][0], name=BOOKS[b][lang];
+  const mode=state.settings.planMode || "church";
+  if(mode==="free") return "📖";
+  let item;
+  if(mode==="ntps"||mode==="gospels"){
+    const idx=getDayOfYearIndex(m,d); item=(mode==="ntps"?NT_PS_PLAN[idx]:GOSPELS_WISDOM_PLAN[idx])[0];
+  } else {
+    item=PLAN[m]&&PLAN[m][d-1]?PLAN[m][d-1][0]:null;
+  }
+  if(!item)return "";
+  const [b,ch]=item, name=BOOKS[b][lang];
   return `${name.length>5?name.slice(0,4)+".":name} ${ch.split("-")[0]}`;
 }
-const ALL_365_KEYS=(()=>{const k=[];for(let m=0;m<12;m++)for(let d=1;d<=PLAN[m].length;d++)k.push(getDateKey(m,d));return k;})();
 
 function computeStats(yr){
   const map=getYearMap(yr), curYr=realYear();
   let total=0,currentStreak=0,bestStreak=0,run=0;
-  for(const k of ALL_365_KEYS){ if(map[k]){total++;run++;if(run>bestStreak)bestStreak=run;}else run=0; }
-  let endIdx = yr<curYr ? ALL_365_KEYS.length-1 : (yr>curYr ? -1 : ALL_365_KEYS.indexOf(getTodayPlanKey()));
+  for(const k of ALL_365_KEYS){if(map[k]){total++;run++;if(run>bestStreak)bestStreak=run;}else run=0;}
+  let endIdx=yr<curYr?ALL_365_KEYS.length-1:(yr>curYr?-1:ALL_365_KEYS.indexOf(getTodayPlanKey()));
   if(yr===curYr && endIdx===-1) endIdx=ALL_365_KEYS.indexOf("02-28");
   if(endIdx>=0){
     if(yr===curYr && !map[ALL_365_KEYS[endIdx]] && endIdx>0) endIdx--;
-    while(endIdx>=0 && map[ALL_365_KEYS[endIdx]]){ currentStreak++; endIdx--; }
+    while(endIdx>=0 && map[ALL_365_KEYS[endIdx]]){currentStreak++;endIdx--;}
   }
   return {total,currentStreak,bestStreak};
 }
@@ -619,7 +796,49 @@ function formatFullDate(dateObj,lang){
   return dateObj.toLocaleDateString(lang==="ro"?"ro-RO":"en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 }
 
+function applyTheme(){
+  const tid=state.settings.theme||"honey";
+  document.documentElement.setAttribute("data-theme",tid);
+  const th=THEMES.find(x=>x.id===tid)||THEMES[0];
+  document.getElementById("metaThemeColor").setAttribute("content",th.meta);
+}
+function setTheme(id){state.settings.theme=id;saveSettings();applyTheme();renderSettings();}
+function cycleTheme(){
+  const idx=THEMES.findIndex(x=>x.id===(state.settings.theme||"honey"));
+  setTheme(THEMES[(idx+1)%THEMES.length].id);
+}
+function setPet(id){state.settings.pet=id;state.petMsgIdx=0;saveSettings();renderAll();pokePet();}
+function setPlanMode(mode){state.settings.planMode=mode;saveSettings();renderAll();}
+
+function pokePet(){
+  const box=document.getElementById("petAvatarBox");
+  box.classList.remove("jump"); void box.offsetWidth; box.classList.add("jump");
+  state.petMsgIdx++;
+  renderPet();
+}
+
+function renderPet(){
+  const lang=state.settings.lang, pet=PETS[state.settings.pet||"lamb"]||PETS.lamb;
+  const done=isTodayReadComplete();
+  const list=done?(lang==="ro"?pet.doneRo:pet.doneEn):(lang==="ro"?pet.idleRo:pet.idleEn);
+  document.getElementById("petAvatarBox").innerHTML=pet.svg;
+  document.getElementById("petNameLabel").textContent=lang==="ro"?pet.ro:pet.en;
+  document.getElementById("petMessageText").textContent=list[state.petMsgIdx % list.length];
+}
+
+function saveFreeNoteToday(val){
+  const now=realNow(), nk=`${now.getFullYear()}-${getDateKey(now.getMonth(),now.getDate())}`;
+  state.freeNotes[nk]=val; saveNotes();
+  document.getElementById("todayReadingDisplay").textContent=val||I18N[state.settings.lang].freeTitle;
+}
+function saveFreeNoteModal(val){
+  const nk=`${state.viewYear}-${state.selectedModalKey}`;
+  state.freeNotes[nk]=val; saveNotes();
+  document.getElementById("modalDayVerses").textContent=val||I18N[state.settings.lang].freeTitle;
+}
+
 function renderAll(){
+  applyTheme();
   const lang=state.settings.lang, t=I18N[lang], now=realNow(), curYr=now.getFullYear();
   const todayStats=computeStats(curYr), viewStats=computeStats(state.viewYear);
   document.getElementById("btnLangEn").classList.toggle("active",lang==="en");
@@ -631,6 +850,8 @@ function renderAll(){
   document.getElementById("navLblAwards").textContent=t.navAwards;
   document.getElementById("navLblSettings").textContent=t.navSettings;
 
+  renderPet();
+
   const pct=Math.round((todayStats.total/365)*100);
   document.getElementById("progressText").textContent=t.daysCompleted(todayStats.total);
   document.getElementById("progressPct").textContent=`${pct}%`;
@@ -639,13 +860,23 @@ function renderAll(){
   document.getElementById("streakPill").textContent=t.streak(todayStats.currentStreak);
 
   const curMap=getYearMap(curYr), tk=getTodayPlanKey(), isLeap=(now.getMonth()===1&&now.getDate()===29);
-  const isDone=isLeap?!!curMap["02-28"]:!!curMap[tk], verses=formatReading(now.getMonth(),now.getDate(),lang);
+  const isDone=isLeap?!!curMap["02-28"]:!!curMap[tk], verses=formatReading(now.getMonth(),now.getDate(),lang,curYr);
+  const isFree=(state.settings.planMode==="free");
   document.getElementById("todayHeroCard").classList.toggle("completed",isDone);
   document.getElementById("todayStatusBadge").textContent=isDone?t.todayDoneBadge:t.todayBadge;
+  document.getElementById("todayPlanPill").textContent=t.plans[state.settings.planMode||"church"]+" ▾";
   document.getElementById("todayDateDisplay").textContent=formatFullDate(now,lang);
   document.getElementById("readingLabel").textContent=t.assignedScripture;
   document.getElementById("todayReadingDisplay").textContent=verses;
-  document.getElementById("todayEncouragement").textContent=isDone?t.encourageDone:t.encouragePending;
+  const fnInput=document.getElementById("freeNoteToday");
+  fnInput.style.display=isFree?"block":"none";
+  if(isFree){
+    fnInput.placeholder=t.freePlaceholder;
+    fnInput.value=state.freeNotes[`${curYr}-${getDateKey(now.getMonth(),now.getDate())}`]||"";
+  }
+
+  document.getElementById("todayEncouragement").textContent=getDailyBibleVerse(lang);
+
   const mb=document.getElementById("btnMarkToday"); mb.classList.toggle("is-done",isDone);
   document.getElementById("btnMarkTodayIcon").textContent=isDone?"✅":"✓";
   document.getElementById("btnMarkTodayText").textContent=isDone?t.todayCompletedBtn:t.markToday;
@@ -731,17 +962,13 @@ function renderCalendar(){
   }
 }
 
-function changeViewYear(delta){
-  state.viewYear+=delta; state.selectedKeys={}; state.showRangeBox=false;
-  renderAll();
-}
+function changeViewYear(delta){state.viewYear+=delta;state.selectedKeys={};state.showRangeBox=false;renderAll();}
 function toggleMultiSelectMode(){
   state.multiSelectMode=!state.multiSelectMode;
   if(!state.multiSelectMode){state.selectedKeys={};state.showRangeBox=false;}
   else{
     const vy=state.viewYear, now=realNow(), s=document.getElementById("rangeStartInput"), e=document.getElementById("rangeEndInput");
-    s.value=`${vy}-01-01`;
-    e.value=vy===now.getFullYear()?`${vy}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`:`${vy}-12-31`;
+    s.value=`${vy}-01-01`; e.value=vy===now.getFullYear()?`${vy}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`:`${vy}-12-31`;
   }
   renderCalendar();
 }
@@ -778,11 +1005,7 @@ function applyBulkStatus(markRead){
   keys.forEach(k=>{if(markRead)state.byYear[ys][k]=true;else delete state.byYear[ys][k];});
   saveYears(); state.selectedKeys={}; state.multiSelectMode=false; state.showRangeBox=false; renderAll();
   const t=I18N[state.settings.lang];
-  document.getElementById("celebTitle").textContent=t.bulkSavedTitle;
-  document.getElementById("celebSubtitle").textContent=t.bulkSavedSub(keys.length,markRead);
-  document.getElementById("celebCloseBtn").textContent=t.continueBtn;
-  document.getElementById("celebrationModal").classList.add("open");
-  if(markRead) launchConfetti();
+  showCelebration(t.bulkSavedTitle, t.bulkSavedSub(keys.length,markRead), markRead);
 }
 
 function renderAwards(stats,yr){
@@ -816,7 +1039,24 @@ function renderAwards(stats,yr){
 }
 
 function renderSettings(){
-  const t=I18N[state.settings.lang], curYr=realYear();
+  const lang=state.settings.lang, t=I18N[lang], curYr=realYear();
+  document.getElementById("setStyleTitle").textContent=t.setStyleTitle;
+  document.getElementById("setThemeLbl").textContent=t.setThemeLbl;
+  document.getElementById("themeSwatches").innerHTML=THEMES.map(th=>
+    `<button class="swatch-btn ${state.settings.theme===th.id?"active":""}" onclick="setTheme('${th.id}')"><span class="swatch-dot" style="background:${th.dot}"></span><span>${lang==="ro"?th.ro:th.en}</span></button>`
+  ).join("");
+  document.getElementById("setPetLbl").textContent=t.setPetLbl;
+  document.getElementById("petPicker").innerHTML=Object.entries(PETS).map(([id,p])=>
+    `<button class="pet-pick-btn ${state.settings.pet===id?"active":""}" onclick="setPet('${id}')">${p.svg.replace('width="54" height="54"','width="36" height="36"')}<span>${(lang==="ro"?p.ro:p.en).split(" ")[0]}</span></button>`
+  ).join("");
+
+  document.getElementById("setPlanTitle").textContent=t.setPlanTitle;
+  document.getElementById("setPlanModeLbl").textContent=t.setPlanModeLbl;
+  document.getElementById("setPlanModeHint").textContent=t.setPlanModeHint;
+  const pmSel=document.getElementById("selectPlanMode");
+  pmSel.innerHTML=Object.entries(t.plans).map(([k,lbl])=>`<option value="${k}">${lbl}</option>`).join("");
+  pmSel.value=state.settings.planMode||"church";
+
   document.getElementById("setProfileTitle").textContent=t.setProfile;
   document.getElementById("setLangLabel").textContent=t.setLangLbl; document.getElementById("setLangHint").textContent=t.setLangHint;
   document.getElementById("setNameLabel").textContent=t.setNameLbl; document.getElementById("setNameHint").textContent=t.setNameHint;
@@ -870,17 +1110,24 @@ function toggleTodayComplete(){
   const now=realNow(), yr=now.getFullYear(), key=(now.getMonth()===1&&now.getDate()===29)?"02-28":getTodayPlanKey();
   const willDo=!getYearMap(yr)[key];
   setYearDay(yr,key,willDo); renderAll();
-  if(willDo) celebrateCompletion(formatReading(now.getMonth(),now.getDate(),state.settings.lang));
+  if(willDo){
+    const lang=state.settings.lang, pet=PETS[state.settings.pet||"lamb"]||PETS.lamb;
+    const msg=(lang==="ro"?pet.doneRo:pet.doneEn)[0];
+    showCelebration(I18N[lang].celebTitle, `${msg} (${formatReading(now.getMonth(),now.getDate(),lang,yr)})`, true);
+  }
 }
 
 function openDayModal(m,d){
   const lang=state.settings.lang, t=I18N[lang], key=getDateKey(m,d), vy=state.viewYear;
   state.selectedModalKey=key;
-  const dateObj=new Date(vy,m,d), done=!!getYearMap(vy)[key];
+  const dateObj=new Date(vy,m,d), done=!!getYearMap(vy)[key], isFree=(state.settings.planMode==="free");
   document.getElementById("modalDayBadge").textContent=done?t.todayDoneBadge:t.assignedScripture;
   document.getElementById("modalDayDate").textContent=formatFullDate(dateObj,lang);
   document.getElementById("modalDayReadingLbl").textContent=t.assignedScripture;
-  document.getElementById("modalDayVerses").textContent=formatReading(m,d,lang);
+  document.getElementById("modalDayVerses").textContent=formatReading(m,d,lang,vy);
+  const fnM=document.getElementById("freeNoteModal");
+  fnM.style.display=isFree?"block":"none";
+  if(isFree){fnM.placeholder=t.freePlaceholder;fnM.value=state.freeNotes[`${vy}-${key}`]||"";}
   const btn=document.getElementById("modalDayToggleBtn");
   btn.classList.toggle("is-done",done); btn.textContent=done?t.dayCompletedBtn:t.markDayRead;
   document.getElementById("dayModal").classList.add("open");
@@ -890,18 +1137,22 @@ function toggleSelectedModalDay(){
   const k=state.selectedModalKey; if(!k)return;
   const vy=state.viewYear, willDo=!getYearMap(vy)[k];
   setYearDay(vy,k,willDo); closeModal("dayModal"); renderAll();
-  if(willDo){const [mm,dd]=k.split("-").map(Number);celebrateCompletion(formatReading(mm-1,dd,state.settings.lang));}
+  if(willDo){
+    const [mm,dd]=k.split("-").map(Number), lang=state.settings.lang;
+    showCelebration(I18N[lang].celebTitle, I18N[lang].celebSub(formatReading(mm-1,dd,lang,vy)), true);
+  }
 }
 
 function closeModal(id){document.getElementById(id).classList.remove("open");}
 function openInstallModal(){renderInstallTexts();document.getElementById("installModal").classList.add("open");}
-function celebrateCompletion(readingText){
-  const t=I18N[state.settings.lang];
-  document.getElementById("celebTitle").textContent=t.celebTitle;
-  document.getElementById("celebSubtitle").textContent=t.celebSub(readingText);
-  document.getElementById("celebCloseBtn").textContent=t.continueBtn;
+function showCelebration(title,sub,withConfetti){
+  const pet=PETS[state.settings.pet||"lamb"]||PETS.lamb;
+  document.getElementById("celebPetBox").innerHTML=pet.svg;
+  document.getElementById("celebTitle").textContent=title;
+  document.getElementById("celebSubtitle").textContent=sub;
+  document.getElementById("celebCloseBtn").textContent=I18N[state.settings.lang].continueBtn;
   document.getElementById("celebrationModal").classList.add("open");
-  launchConfetti();
+  if(withConfetti) launchConfetti();
 }
 
 function launchConfetti(){
@@ -943,7 +1194,7 @@ function evaluateNagBanner(){
   const nb=document.getElementById("inAppNagBanner");
   if(state.settings.remindersEnabled && !isTodayReadComplete() && Date.now()>=getTodayReminderStartTimestamp()){
     const d=realNow(), t=I18N[state.settings.lang];
-    document.getElementById("inAppNagText").textContent=t.nagMessage(formatReading(d.getMonth(),d.getDate(),state.settings.lang));
+    document.getElementById("inAppNagText").textContent=t.nagMessage(formatReading(d.getMonth(),d.getDate(),state.settings.lang,d.getFullYear()));
     document.getElementById("inAppNagBtn").textContent=t.nagBtn; nb.style.display="flex";
   } else nb.style.display="none";
 }
@@ -957,7 +1208,7 @@ function fireBrowserNotification(title,body){
   }catch(e){}
 }
 function sendTestNotification(){
-  const d=realNow(), lang=state.settings.lang, msg=I18N[lang].nagMessage(formatReading(d.getMonth(),d.getDate(),lang));
+  const d=realNow(), lang=state.settings.lang, msg=I18N[lang].nagMessage(formatReading(d.getMonth(),d.getDate(),lang,d.getFullYear()));
   if("Notification" in window && Notification.permission==="granted") fireBrowserNotification(I18N[lang].appTitle,msg);
   else alert(msg);
 }
@@ -969,7 +1220,7 @@ function checkAndFireReminder(){
   const intervalMs=(state.settings.reminderIntervalMinutes||120)*60000;
   if(state.settings.lastReminderDate!==todayIso||(now-(state.settings.lastReminderTimestamp||0)>=intervalMs)){
     const lang=state.settings.lang;
-    fireBrowserNotification(I18N[lang].appTitle,I18N[lang].nagMessage(formatReading(d.getMonth(),d.getDate(),lang)));
+    fireBrowserNotification(I18N[lang].appTitle,I18N[lang].nagMessage(formatReading(d.getMonth(),d.getDate(),lang,d.getFullYear())));
     state.settings.lastReminderDate=todayIso; state.settings.lastReminderTimestamp=now; saveSettings();
   }
 }
@@ -980,7 +1231,7 @@ function downloadCalendarICS(){
   const sh=pad2(hh||8), sm=pad2(mm||0), endD=new Date(year,0,1,hh||8,(mm||0)+15), eh=pad2(endD.getHours()), em=pad2(endD.getMinutes());
   const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Church Bible Plan//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",`X-WR-CALNAME:${I18N[lang].appTitle}`];
   for(let m=0;m<12;m++)for(let d=1;d<=PLAN[m].length;d++){
-    const r=formatReading(m,d,lang), ymd=`${year}${pad2(m+1)}${pad2(d)}`;
+    const r=formatReading(m,d,lang,year), ymd=`${year}${pad2(m+1)}${pad2(d)}`;
     const sum=lang==="ro"?`Citirea Bibliei: ${r}`:`Bible Reading: ${r}`;
     lines.push("BEGIN:VEVENT",`UID:bible-${year}-${pad2(m+1)}-${pad2(d)}@churchplan`,`DTSTAMP:${year}0101T000000Z`,
       `DTSTART:${ymd}T${sh}${sm}00`,`DTEND:${ymd}T${eh}${em}00`,`SUMMARY:${sum}`,`DESCRIPTION:${sum}`,
@@ -1027,7 +1278,7 @@ async function shareOrSaveAward(){
 }
 
 function exportProgress(){
-  const blob=new Blob([JSON.stringify({version:2,byYear:state.byYear,settings:state.settings},null,2)],{type:"application/json"});
+  const blob=new Blob([JSON.stringify({version:3,byYear:state.byYear,freeNotes:state.freeNotes,settings:state.settings},null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download="bible-reading-backup.json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
@@ -1037,21 +1288,19 @@ function importProgress(ev){
   r.onload=e=>{
     try{
       const p=JSON.parse(e.target.result);
-      if(p.byYear) state.byYear=p.byYear;
-      else if(p.completed) state.byYear[String(realYear())]=p.completed;
+      if(p.byYear) state.byYear=p.byYear; else if(p.completed) state.byYear[String(realYear())]=p.completed;
+      if(p.freeNotes) state.freeNotes=p.freeNotes;
       if(p.settings) state.settings={...state.settings,...p.settings};
-      saveYears(); saveSettings(); renderAll(); alert("Backup restored!");
+      saveYears(); saveNotes(); saveSettings(); renderAll(); alert("Backup restored!");
     }catch(err){alert("Invalid backup file.");}
   };
   r.readAsText(file); ev.target.value="";
 }
 function resetYearProgress(){
-  if(confirm(I18N[state.settings.lang].resetYearConfirm(state.viewYear))){
-    delete state.byYear[String(state.viewYear)]; saveYears(); renderAll();
-  }
+  if(confirm(I18N[state.settings.lang].resetYearConfirm(state.viewYear))){delete state.byYear[String(state.viewYear)];saveYears();renderAll();}
 }
 function resetAllProgress(){
-  if(confirm(I18N[state.settings.lang].resetConfirm)){state.byYear={};saveYears();renderAll();}
+  if(confirm(I18N[state.settings.lang].resetConfirm)){state.byYear={};state.freeNotes={};saveYears();saveNotes();renderAll();}
 }
 
 function setupPWA(){
@@ -1081,9 +1330,7 @@ setInterval(()=>{
   const nowYr=realYear();
   if(nowYr!==lastSeenYear){
     lastSeenYear=nowYr; state.viewYear=nowYr; state.calMonth=0;
-    if(!state.settings.keepHistory){
-      const cur=state.byYear[String(nowYr)]||{}; state.byYear={[String(nowYr)]:cur}; saveYears();
-    }
+    if(!state.settings.keepHistory){const cur=state.byYear[String(nowYr)]||{};state.byYear={[String(nowYr)]:cur};saveYears();}
     renderAll();
   }
   checkAndFireReminder();
